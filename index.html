@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسرود | استوديو السيناريو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: سينمائي هادئ وواثق؛ استوديو كتابة فاخر لا لوحة تحكم.
+IDEA: لوح التصوير (الكلاكيت) وصفحة السيناريو الورقية: الواجهة فحمية، والنص يُكتب على ورق عاجي.
+PICTURE: كلاكيت فوق صفحة سيناريو وكثبان رملية، مع بطاقة تكتب الفكرة ثم تحولها حواراً بلهجة.
+COLOUR and TYPE: فحمي #141311، عاجي #f4eee2، رملي #c9a675، أخضر داكن #1e5a45؛ Reem Kufi للعناوين، IBM Plex Sans Arabic للواجهة، Noto Naskh Arabic للسيناريو.
+LAYOUT: شريط علوي، مشاهد بالـ hash، شريط سفلي على الجوال، الاستوديو عمود هادئ واحد، الغرفة ورقة + مساعد جانبي.
+*/
+:root{color-scheme:dark;--bg:#141311;--bg2:#1b1a17;--bg3:#24221e;--line:#34312b;--ink:#f4eee2;--mute:#b3aa99;--sand:#c9a675;--sand2:#e3d1ac;--green:#1e5a45;--green2:#2f8a66;--gold:#d4b25e;--warn:#e08a5f;--paper:#f6f1e6;--pink:#1d1b18;--r:14px;--disp:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--naskh:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--ui);overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--sand2)}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:0}
+.mute{color:var(--mute)}.small{font-size:14px}.tiny{font-size:13px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--sand);outline-offset:2px;border-radius:8px}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(20,19,17,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--disp);font-size:24px;font-weight:700;flex:none}
+.logo small{font-family:var(--ui);font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.5px}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{padding:9px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:500}
+.nav a[aria-current]{color:var(--ink);background:var(--bg3)}
+.mode{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;min-height:40px;flex:none}
+.mode i{width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.mode.live i{background:var(--green2);box-shadow:0 0 0 4px rgba(47,138,102,.2)}
+.bnav{display:none}
+@media(max-width:760px){.nav{display:none}.mode{margin-inline-start:auto}
+.bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;inset-inline:0;z-index:40;background:rgba(20,19,17,.96);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:12px;padding:6px 0;border-radius:10px}
+.bnav a[aria-current]{color:var(--sand2)}
+.bnav svg{width:22px;height:22px}
+body{padding-bottom:76px}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid transparent;background:var(--sand);color:#1a1712;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--sand2)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--bg3)}
+.btn.green{background:var(--green);color:var(--ink)}.btn.green:hover{background:#246b52}
+.btn.sm{min-height:40px;padding:7px 14px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:15px;white-space:nowrap}
+.chip:hover{border-color:#4a453c}
+.chip[aria-pressed=true]{background:var(--sand);color:#1a1712;border-color:var(--sand);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--bg3);border:1px solid var(--line);font-size:13px;color:var(--sand2);white-space:nowrap}
+.badge.demo{background:rgba(201,166,117,.14);border-color:rgba(201,166,117,.4)}
+.badge.live{background:rgba(47,138,102,.16);border-color:rgba(47,138,102,.5);color:#9fd6bd}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+input[type=text],input[type=number],textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:46px}
+textarea{resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--sand)}
+label.f{display:block;font-weight:600;margin:0 0 6px;font-size:15px}
+.field{margin-bottom:16px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(66vh,620px)}
+.hero h1{margin-bottom:18px}
+.hero .lead{font-size:clamp(17px,1.8vw,20px);color:var(--mute);max-width:34em;margin-bottom:26px}
+.tag{font-family:var(--disp);color:var(--sand);font-size:18px;margin-bottom:14px}
+.stage{position:relative;aspect-ratio:13/11;width:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;border-radius:22px;background:#1b1916;box-shadow:inset 0 0 0 1px #2e2b26}
+#arm{transform-origin:118px 118px;transform-box:view-box;animation:clap 1.1s .5s cubic-bezier(.6,0,.3,1) both}
+@keyframes clap{0%{transform:rotate(-20deg)}70%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
+.typer{position:absolute;inset-inline-end:4%;bottom:3%;width:min(66%,370px);background:var(--paper);color:var(--pink);border-radius:12px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-family:var(--naskh)}
+.typer .k{font-family:var(--ui);font-size:12px;color:#7d7363;display:flex;justify-content:space-between;gap:8px;margin-bottom:2px}
+.typer .t{min-height:3.3em;font-size:16px;line-height:1.65}
+.typer .t.d{font-weight:600}
+.typer hr{border:0;border-top:1px dashed #cdbf9f;margin:8px 0}
+.cursor{display:inline-block;width:2px;height:1em;background:#7d7363;vertical-align:-2px;margin-inline-start:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#arm,.cursor{animation:none}}
+@media(max-width:600px){.stage{aspect-ratio:auto}.stage svg{position:relative;display:block;height:auto;aspect-ratio:13/11}.typer{position:relative;inset:auto;width:auto;margin:-70px 14px 0}}
+ol{list-style:arabic-indic}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.stage{max-width:560px;margin-inline:auto}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.how .card b{font-family:var(--disp);font-size:30px;color:var(--sand);display:block;line-height:1}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+.dia{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.dia div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.dia b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.dia q{font-family:var(--naskh);font-size:18px;quotes:none}
+@media(max-width:900px){.dia{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.dia{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ex{display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:start;transition:border-color .15s,transform .15s}
+.ex:hover{border-color:var(--sand);transform:translateY(-2px)}
+.ex .q{background:var(--paper);color:var(--pink);font-family:var(--naskh);border-radius:10px;padding:12px 14px;font-size:15.5px;line-height:1.7}
+.ex .q b{display:block;text-align:center;font-size:14px}
+/* studio */
+.studio{max-width:860px;margin-inline:auto}
+.rail{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}
+.rail button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:6px 14px 6px 8px;cursor:pointer;color:var(--mute);font-size:14px;min-height:40px}
+.rail button span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);font-size:13px;font-weight:600}
+.rail button[aria-current]{color:var(--ink);border-color:var(--sand)}
+.rail button[aria-current] span{background:var(--sand);color:#1a1712}
+.rail button.done span{background:var(--green);color:var(--ink)}
+.stepq{font-size:clamp(24px,3.2vw,32px);margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#4a453c}
+.opt[aria-pressed=true]{border-color:var(--sand);background:#2a261f;box-shadow:inset 0 0 0 1px var(--sand)}
+.opt svg{width:28px;height:28px;color:var(--sand)}
+.opt b{font-size:16.5px}
+.opt small{color:var(--mute);font-size:13.5px;line-height:1.5}
+.opt q{font-family:var(--naskh);font-size:16px;color:var(--sand2);quotes:none}
+.opt.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+.dock{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%);margin-top:20px}
+@media(max-width:760px){.dock{bottom:70px}}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:16px 0}
+.summary div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.summary b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+/* generating */
+.pipe{max-width:640px;margin:20px auto}
+.pipe li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.pipe li i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;margin-top:2px}
+.pipe li.on{color:var(--ink)}.pipe li.on i{border-color:var(--sand);border-top-color:transparent;animation:spin 1s linear infinite}
+.pipe li.ok{color:var(--ink)}.pipe li.ok i{background:var(--green);border-color:var(--green)}
+.pipe li small{display:block;font-size:13.5px;color:var(--mute)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pipe li.on i{animation:none}}
+/* room */
+.roomhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.roomhead input{font-family:var(--disp);font-size:24px;font-weight:600;background:transparent;border:1px solid transparent;padding:4px 8px;flex:1 1 240px;min-height:44px}
+.roomhead input:hover{border-color:var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;color:var(--mute);font-weight:500;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sand)}
+.tools{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.tools .chip{flex:none;font-size:14px;min-height:40px;padding:6px 13px}
+.roomgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:1000px){.roomgrid{grid-template-columns:minmax(0,1fr)}}
+.paper{background:var(--paper);color:var(--pink);border-radius:6px;padding:clamp(20px,4vw,56px) clamp(18px,5vw,64px);font-family:var(--naskh);font-size:17px;line-height:1.9;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.paper .tp{text-align:center;border-bottom:1px solid #ddd2bb;padding-bottom:22px;margin-bottom:24px}
+.paper .tp h2{font-family:var(--disp);font-size:clamp(26px,4vw,36px);margin-bottom:10px;color:#111}
+.paper .tp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-align:start;max-width:520px;margin:12px auto 0;font-size:15.5px}
+.paper .tp dt{font-weight:700;color:#5d5444}
+.paper .tp dd{margin:0}
+.scene{position:relative;padding:4px 0 18px;margin-bottom:16px;border-bottom:1px dashed #ddd2bb}
+.scene:last-child{border-bottom:0}
+.sh2{font-family:var(--ui);font-weight:700;font-size:15px;background:#ebe2cf;padding:6px 12px;border-radius:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sh2 span.d{font-weight:500;color:#6b604d}
+.b-a{margin:8px 0;color:#2b2720}
+.b-d{margin:12px auto;max-width:30em}
+.b-d .c{display:block;text-align:center;font-weight:700;font-family:var(--ui);font-size:15px;letter-spacing:.2px}
+.b-d .p{display:block;text-align:center;color:#6b604d;font-size:15px}
+.b-d .t{display:block}
+.b-v{margin:12px auto;max-width:30em;border-inline-start:3px solid #c9a675;padding-inline-start:12px}
+.b-v .c{font-family:var(--ui);font-weight:700;font-size:14px;color:#6b604d}
+.b-s{margin:10px auto;max-width:28em;text-align:center;font-family:var(--ui);font-weight:600;border:1.5px solid #1d1b18;border-radius:6px;padding:8px 12px}
+.b-s::before{content:"نص على الشاشة";display:block;font-size:12px;font-weight:500;color:#6b604d}
+.vis{font-family:var(--ui);font-size:14px;color:#4c5a4f;background:#e6ece3;border-radius:6px;padding:6px 10px;margin-top:8px}
+[contenteditable]{outline:none;border-radius:4px}
+[contenteditable]:hover{background:rgba(201,166,117,.16)}
+[contenteditable]:focus{background:rgba(201,166,117,.26);box-shadow:0 0 0 2px rgba(201,166,117,.5)}
+.stool{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.stool button{font-family:var(--ui);font-size:13.5px;background:#ebe2cf;border:1px solid #d6c9ad;color:#3e372b;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:36px}
+.stool button:hover{background:#e2d5b9}
+.paper.busy{opacity:.6;pointer-events:none}
+.b-d .p::before{content:"("}.b-d .p::after{content:")"}
+.scene.flash{animation:fl 2.4s ease-out}@keyframes fl{0%{background:rgba(201,166,117,.45)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.scene.flash{animation:none;outline:2px solid #c9a675}}
+.endmsg{text-align:center;margin-top:20px;font-weight:600}
+.aside{position:sticky;top:76px}
+.dir{display:flex;flex-direction:column;height:min(78vh,680px);padding:0;overflow:hidden}
+.dir header{padding:14px 16px;border-bottom:1px solid var(--line)}
+.msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 13px;border-radius:12px;font-size:15px;max-width:92%;white-space:pre-wrap}
+.msg.u{background:var(--green);align-self:flex-start}
+.msg.a{background:var(--bg3);align-self:flex-end}
+.msg.sys{background:transparent;border:1px dashed var(--line);color:var(--mute);font-size:13.5px;align-self:stretch;max-width:none}
+.dir form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.dir form textarea{min-height:46px;height:46px;resize:none}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.sugg button{font-size:13px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;min-height:34px}
+.focus{font-size:13px;color:var(--sand2);padding:0 16px 6px}
+.fab{display:none}
+@media(max-width:1000px){.aside{position:fixed;inset:auto 0 0 0;z-index:60;transform:translateY(105%);transition:transform .25s;top:auto}
+.aside.open{transform:none}.dir{height:72vh;border-radius:18px 18px 0 0}
+.fab{display:inline-flex;position:fixed;inset-inline-start:16px;bottom:92px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5)}}
+@media(min-width:761px) and (max-width:1000px){.fab{bottom:20px}}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.kv{grid-template-columns:minmax(0,1fr)}}
+.kv h3{margin-bottom:8px;color:var(--sand2)}
+.kv ul{margin:0;padding-inline-start:20px}
+.ol{counter-reset:o;display:grid;gap:10px}
+.ol div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ol b{color:var(--sand2)}
+@media(max-width:600px){.ol div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.chars .card h3 span{font-family:var(--ui);font-weight:500}.chars .card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.chars dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.chars dt{color:var(--mute)}.chars dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13.5px}
+td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stats b{display:block;font-family:var(--disp);font-size:28px;line-height:1.1}
+.stats span{color:var(--mute);font-size:13.5px}
+.meter{height:10px;border-radius:99px;background:var(--bg3);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--sand)}
+.chk{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.chk i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:var(--green)}
+.chk i.w{background:var(--warn);color:#1a1712}
+.chk .row{margin-top:6px}
+/* gallery */
+.proj{display:flex;flex-direction:column;gap:10px}
+.proj h3{font-size:19px}
+.proj .meta{display:flex;gap:6px;flex-wrap:wrap}
+.proj .dates{font-size:13px;color:var(--mute)}
+.proj .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.empty{text-align:center;padding:40px 16px;border:1.5px dashed var(--line);border-radius:16px}
+/* ads */
+.adform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.adform .full{grid-column:1/-1}
+@media(max-width:700px){.adform{grid-template-columns:minmax(0,1fr)}}
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:1000px){.concepts{grid-template-columns:minmax(0,1fr)}}
+.concept{display:flex;flex-direction:column;gap:10px}
+.concept .hook{background:var(--paper);color:var(--pink);font-family:var(--naskh);border-radius:10px;padding:10px 12px}
+.concept ol{margin:0;padding-inline-start:20px;font-size:15px}
+.concept dt{font-size:13px;color:var(--mute)}.concept dd{margin:0 0 8px}
+/* overlays */
+.dlg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.dlg .card{width:min(520px,100%);max-height:86vh;overflow:auto;padding:22px}
+.dlg h3{margin-bottom:10px}
+.toast{position:fixed;bottom:96px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);z-index:95;background:var(--ink);color:#1a1712;border-radius:12px;padding:10px 16px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(min-width:761px){.toast{bottom:28px}}
+.note{border:1px solid rgba(201,166,117,.4);background:rgba(201,166,117,.08);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.err{border-color:rgba(224,138,95,.6);background:rgba(224,138,95,.1)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}td.n{text-align:start}}
+footer.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="مسرود — الرئيسية">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="12" width="28" height="19" rx="3" fill="#24221e" stroke="#c9a675" stroke-width="1.5"/><g transform="rotate(-14 4 11)"><rect x="3" y="5" width="28" height="7" rx="2" fill="#c9a675"/><path d="M8 5l4 7M15 5l4 7M22 5l4 7" stroke="#141311" stroke-width="2.4"/></g><path d="M9 19h16M9 24h10" stroke="#f4eee2" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>مسرود <small>MASROOD</small></span>
+  </a>
+  <nav class="nav" aria-label="الأقسام">
+    <a href="#home" data-v="home">الرئيسية</a><a href="#studio" data-v="studio">الاستوديو</a><a href="#ads" data-v="ads">الإعلانات</a><a href="#gallery" data-v="gallery">أعمالي</a>
+  </nav>
+  <button class="mode" id="modeBtn" type="button"><i></i><span id="modeTxt">جارٍ التحقق…</span></button>
+</div></header>
+
+<nav class="bnav" aria-label="التنقل">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+  <a href="#studio" data-v="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>الاستوديو</a>
+  <a href="#ads" data-v="ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4l11 5V5zM15 9a3 3 0 0 1 0 6M7 15l1 5"/></svg>الإعلانات</a>
+  <a href="#gallery" data-v="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>أعمالي</a>
+</nav>
+
+<main>
+<!-- HOME -->
+<section id="v-home">
+  <div class="band"><div class="wrap hero">
+    <div>
+      <p class="tag">من فكرة في بالك… إلى قصة تنشاف</p>
+      <h1>كل قصة عظيمة تبدأ بفكرة…</h1>
+      <p class="lead">اكتب فكرتك، واختر لهجتك، ودع مسرود يحولها إلى سيناريو يستحق أن يُروى.</p>
+      <div class="row"><a class="btn" href="#studio">ابدأ سرد قصتك</a><a class="btn ghost" href="#ads">وضع الإعلانات التجارية</a></div>
+      <p class="mute small" style="margin-top:16px">سكيتش، إعلان، فيلم قصير أو مسلسل — بست لهجات سعودية، وأول سيناريو في أقل من دقيقتين.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg viewBox="0 0 520 440">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#c9a675" stop-opacity=".28"/><stop offset="1" stop-color="#c9a675" stop-opacity="0"/></radialGradient>
+          <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6b44"/><stop offset="1" stop-color="#4e3d28"/></linearGradient>
+          <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a675"/><stop offset="1" stop-color="#8d6f47"/></linearGradient>
+          <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#e9e0cc"/></linearGradient>
+          <clipPath id="armclip"><rect x="118" y="80" width="300" height="40" rx="6"/></clipPath>
+          <clipPath id="topclip"><rect x="118" y="122" width="300" height="34"/></clipPath>
+        </defs>
+        <rect width="520" height="440" fill="url(#glow)"/>
+        <circle cx="420" cy="58" r="26" fill="#e3d1ac" opacity=".9"/><circle cx="420" cy="58" r="40" fill="#e3d1ac" opacity=".08"/>
+        <path d="M0 350 C90 300 170 320 250 300 C340 278 420 300 520 270 V440 H0Z" fill="url(#dune1)" opacity=".75"/>
+        <path d="M0 395 C110 352 210 380 300 360 C390 340 450 352 520 338 V440 H0Z" fill="url(#dune2)"/>
+        <path d="M300 360 C390 340 450 352 520 338" fill="none" stroke="#f1e4c4" stroke-width="1.5" opacity=".7"/>
+        <g transform="translate(0 -72)"><g transform="rotate(7 300 230)">
+          <rect x="236" y="118" width="230" height="270" rx="6" fill="#000" opacity=".28" transform="translate(8 10)"/>
+          <rect x="236" y="118" width="230" height="270" rx="6" fill="url(#pg)"/>
+          <rect x="256" y="140" width="190" height="16" rx="3" fill="#e3d6b8"/>
+          <text x="446" y="152.5" text-anchor="start" direction="rtl" font-family="IBM Plex Sans Arabic" font-size="10.5" font-weight="700" fill="#3e372b">المشهد ٣ — داخلي — ليل</text>
+          <g fill="#cdbf9f"><rect x="262" y="172" width="180" height="5" rx="2.5"/><rect x="292" y="184" width="150" height="5" rx="2.5"/><rect x="330" y="206" width="44" height="6" rx="3" fill="#3e372b"/><rect x="292" y="220" width="110" height="5" rx="2.5"/><rect x="300" y="231" width="96" height="5" rx="2.5"/><rect x="332" y="252" width="40" height="6" rx="3" fill="#3e372b"/><rect x="286" y="266" width="124" height="5" rx="2.5"/><rect x="262" y="290" width="180" height="5" rx="2.5"/><rect x="300" y="302" width="142" height="5" rx="2.5"/></g>
+        </g>
+        <g>
+          <rect x="124" y="128" width="300" height="200" rx="10" fill="#000" opacity=".35" transform="translate(6 10)"/>
+          <rect x="118" y="122" width="300" height="200" rx="10" fill="#1d1c19" stroke="#3a362f" stroke-width="2"/>
+          <g clip-path="url(#topclip)"><rect x="118" y="122" width="300" height="34" fill="#f4eee2"/><g fill="#1d1c19"><path d="M128 122h26l-20 34h-26z"/><path d="M182 122h26l-20 34h-26z"/><path d="M236 122h26l-20 34h-26z"/><path d="M290 122h26l-20 34h-26z"/><path d="M344 122h26l-20 34h-26z"/><path d="M398 122h26l-20 34h-26z"/></g></g>
+          <g stroke="#4a453c" stroke-width="1.5"><path d="M118 196h300M118 248h300M268 196v52M418 248"/></g>
+          <g font-family="IBM Plex Sans Arabic" fill="#b3aa99" font-size="11" direction="rtl" text-anchor="start">
+            <text x="404" y="176">الإنتاج</text><text x="404" y="212">المشهد</text><text x="254" y="212">اللقطة</text><text x="404" y="264">اللهجة</text>
+          </g>
+          <g font-family="Reem Kufi" fill="#f4eee2" direction="rtl" text-anchor="start">
+            <text x="404" y="190" font-size="15">مسرود — استوديو السيناريو</text>
+            <text x="404" y="238" font-size="24">٣</text><text x="254" y="238" font-size="24">١</text>
+            <text x="404" y="298" font-size="22">نجدية · حجازية · جنوبية</text>
+          </g>
+          <g id="arm">
+            <g clip-path="url(#armclip)"><rect x="118" y="84" width="300" height="34" rx="6" fill="#f4eee2"/><g fill="#c9a675"><path d="M130 84h26l-20 34h-26z"/><path d="M184 84h26l-20 34h-26z"/><path d="M238 84h26l-20 34h-26z"/><path d="M292 84h26l-20 34h-26z"/><path d="M346 84h26l-20 34h-26z"/><path d="M400 84h26l-20 34h-26z"/></g></g>
+            <circle cx="128" cy="118" r="6" fill="#141311" stroke="#c9a675" stroke-width="2"/>
+          </g>
+        </g></g>
+      </svg>
+      <div class="typer"><div class="k"><span id="tyK1">الفكرة</span><span id="tyTag"></span></div><div class="t" id="tyIdea"></div><hr><div class="k"><span id="tyK2">الحوار</span></div><div class="t d" id="tyLine"><span class="cursor"></span></div></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="how">
+      <div class="card"><b>١</b><h3 style="margin:10px 0 6px">اكتب الفكرة</h3><p class="mute">سطر واحد يكفي: موقف، فكرة إعلان، أو قصة كاملة تبي تطورها. ويمكنك رفع ملف.</p></div>
+      <div class="card"><b>٢</b><h3 style="margin:10px 0 6px">اختر النوع واللهجة</h3><p class="mute">ثمانية أنواع عمل، لكل نوع بنية خاصة، وست لهجات سعودية أو خلّ مسرود يختار.</p></div>
+      <div class="card"><b>٣</b><h3 style="margin:10px 0 6px">طوّر مع المخرج</h3><p class="mute">عدّل بنفسك، أو اطلب من «المخرج الإبداعي» يزيد الكوميديا أو يغيّر النهاية، ثم صدّر.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="sh"><div><h2>نفس الجملة… بست لهجات</h2><p class="mute">مسرود لا يرشّ مفردات على الفصحى؛ يكتب إيقاع الكلام نفسه. مثال: «وش تسوي الحين؟»</p></div></div>
+    <div class="dia" id="diaStrip"></div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="sh"><div><h2>أمثلة من مسرود</h2><p class="mute">سيناريوهات نموذجية كتبت لعرض قدرات المنصة. افتح أي واحد في غرفة التطوير وجرّبه.</p></div><a class="btn ghost sm" href="#gallery">كل الأعمال</a></div>
+    <div class="grid3" id="exGrid"></div>
+  </div></div>
+  <footer class="band foot"><div class="wrap row" style="justify-content:space-between"><span>مسرود | MASROOD — نموذج أولي تفاعلي</span><span>الأمثلة والعلامات التجارية الواردة فيها افتراضية.</span></div></footer>
+</section>
+
+<!-- STUDIO -->
+<section id="v-studio" hidden><div class="band"><div class="studio">
+  <div id="wizard">
+    <div class="rail" id="rail" role="tablist" aria-label="مراحل الاستوديو"></div>
+    <div id="stepBody"></div>
+    <div class="dock"><button class="btn ghost" id="prevBtn" type="button">السابق</button><span class="mute tiny" id="stepHint"></span><button class="btn" id="nextBtn" type="button">التالي</button></div>
+  </div>
+  <div id="genView" hidden>
+    <h2 style="text-align:center" id="genTitle">مسرود يكتب الآن…</h2>
+    <p class="mute" style="text-align:center;margin-top:6px" id="genSub"></p>
+    <ol class="pipe" id="pipe"></ol>
+    <div id="genErr" class="note err" hidden style="max-width:640px;margin:0 auto"></div>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn ghost" id="stopBtn" type="button">إيقاف</button></div>
+  </div>
+</div></div></section>
+
+<!-- ROOM -->
+<section id="v-room" hidden><div class="band"><div class="wrap">
+  <div id="roomEmpty" class="empty" hidden><h2>لا يوجد سيناريو مفتوح</h2><p class="mute" style="margin:8px 0 16px">ابدأ فكرة جديدة أو افتح عملاً من معرضك.</p><div class="row" style="justify-content:center"><a class="btn" href="#studio">ابدأ سرد قصتك</a><a class="btn ghost" href="#gallery">أعمالي</a></div></div>
+  <div id="roomBody">
+    <div class="roomhead"><input type="text" id="pName" aria-label="اسم المشروع"><div class="row" id="pMeta"></div></div>
+    <div id="demoNote"></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="roomgrid">
+      <div>
+        <div id="toolsWrap"><div class="tools" id="tools"></div></div>
+        <div id="tabBody"></div>
+      </div>
+      <aside class="aside" id="aside">
+        <div class="card dir">
+          <header class="row" style="justify-content:space-between"><div><h3>المخرج الإبداعي</h3><p class="mute tiny">قل له وش تبي يتغير، ويعدّل مع الحفاظ على ترابط القصة.</p></div><button class="btn ghost sm" id="closeAside" type="button" aria-label="إغلاق">إغلاق</button></header>
+          <div class="msgs" id="msgs"></div>
+          <div class="focus" id="focusTxt"></div>
+          <div class="sugg" id="sugg"></div>
+          <form id="dirForm"><textarea id="dirIn" placeholder="مثلاً: خل النهاية أكثر إضحاكاً" aria-label="طلبك من المخرج"></textarea><button class="btn sm" type="submit" id="dirSend">أرسل</button></form>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <button class="btn green fab" id="fab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>المخرج الإبداعي</button>
+</div></div></section>
+
+<!-- GALLERY -->
+<section id="v-gallery" hidden><div class="band"><div class="wrap">
+  <div class="sh"><div><h2>معرض الأفكار والسيناريوهات</h2><p class="mute" id="storeNote">مشاريعك محفوظة تلقائياً.</p></div><a class="btn" href="#studio">مشروع جديد</a></div>
+  <div class="row" style="margin-bottom:16px"><input type="text" id="gSearch" placeholder="ابحث باسم المشروع أو النوع أو اللهجة" style="max-width:420px" aria-label="بحث"></div>
+  <div class="grid3" id="projGrid"></div>
+  <div class="sh" style="margin-top:40px"><div><h2>نماذج جاهزة</h2><p class="mute">انسخ أي نموذج إلى أعمالك وعدّل عليه بحرية.</p></div></div>
+  <div class="grid3" id="sampleGrid"></div>
+</div></div></section>
+
+<!-- ADS -->
+<section id="v-ads" hidden><div class="band"><div class="wrap">
+  <div class="sh"><div><h2>وضع الإعلانات التجارية</h2><p class="mute">أدخل بيانات العلامة، واحصل على ثلاثة تصورات إبداعية مختلفة، ثم طوّر واحداً إلى سيناريو إنتاجي.</p></div><button class="btn ghost sm" id="adFill" type="button">املأ بمثال افتراضي</button></div>
+  <form id="adForm" class="card adform">
+    <div class="field"><label class="f" for="adBrand">اسم العلامة التجارية</label><input type="text" id="adBrand" required></div>
+    <div class="field"><label class="f" for="adProduct">المنتج أو الخدمة</label><input type="text" id="adProduct" required></div>
+    <div class="field full"><label class="f" for="adEdge">الميزة التنافسية</label><input type="text" id="adEdge"></div>
+    <div class="field"><label class="f" for="adAud">الجمهور المستهدف</label><input type="text" id="adAud"></div>
+    <div class="field"><label class="f" for="adMsg">الرسالة الإعلانية</label><input type="text" id="adMsg"></div>
+    <div class="field full"><span class="f">المنصة الإعلانية</span><div class="row" id="adPlat"></div></div>
+    <div class="field"><span class="f">مدة الإعلان</span><div class="row" id="adDur"></div></div>
+    <div class="field"><label class="f" for="adDia">اللهجة المطلوبة</label><select id="adDia"></select></div>
+    <div class="full row" style="justify-content:flex-end"><button class="btn" type="submit" id="adGo">ولّد ثلاثة تصورات</button></div>
+  </form>
+  <div id="adOut"></div>
+</div></div></section>
+</main>
+<div id="dlgRoot"></div>
+<script>
+{
+const IC={
+sketch:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1.2 1.6 2.4 2.2 4 2.2s2.8-.6 4-2.2M9 9.5h.01M15 9.5h.01"/>',
+ad:'<path d="M4 10v4l11 5V5zM15 9a3 3 0 0 1 0 6M7 15l1 5"/>',
+short:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+feature:'<path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 9l1.5-5 14.5 3-1 2M9 4.8l1.6 3.4M14 5.8l1.6 3.2"/>',
+series:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/>',
+social:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+story:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.9-4.8 5.5-4.8s4.9 1.8 5.5 4.8M15 14.6c2.6-.3 4.8 1.2 5.4 4.4"/>',
+aware:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+auto:'<path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/>'
+};
+const TYPES=[
+{id:"sketch",name:"سكيتش كوميدي",hint:"تمهيد سريع، تصعيد بثلاث درجات، ثم قفلة",spec:"سكيتش كوميدي: تمهيد سريع يرسّخ الكذبة أو الموقف، ثم تصعيد بثلاث درجات كل درجة أسخف من السابقة بمنطق داخلي واحد، ثم قفلة مفاجئة تقلب الموقف. لا شرح للنكتة."},
+{id:"ad",name:"إعلان تجاري",hint:"خطّاف في أول ٣ ثوانٍ، والمنتج داخل القصة",spec:"إعلان تجاري: اكتب بلقطات (كل مشهد = لقطة أو مجموعة لقطات قصيرة) مع توقيت تقريبي في حقل place أو time. خطّاف في أول ٣ ثوانٍ، موقف إنساني أو مضحك، المنتج يدخل القصة كحل طبيعي لا كإعلان مباشر، لحظة كشف، ثم نص على الشاشة ورسالة صوتية ودعوة لاتخاذ إجراء. استخدم نوع s للنص على الشاشة ونوع v للتعليق الصوتي."},
+{id:"short",name:"فيلم قصير",hint:"صراع واحد واضح وتحوّل في الشخصية",spec:"فيلم قصير: ثلاثة فصول مضغوطة، صراع واحد واضح، شخصيات قليلة، صورة تحكي أكثر من الحوار، ولحظة تحوّل في الشخصية الرئيسية، ونهاية لها أثر."},
+{id:"feature",name:"فيلم طويل",hint:"معالجة بثلاثة فصول ومشاهد مفتاحية",spec:"فيلم طويل: ابنِ في outline بنية ثلاثة فصول بتسلسلاتها (الافتتاح، الحدث المحرّض، نقطة التحول الأولى، المنتصف، الانهيار، الذروة، الخاتمة). اكتب كاملاً المشاهد المفتاحية فقط كما في خطة المشاهد، واذكر ذلك في scope_note."},
+{id:"series",name:"مسلسل وحلقات",hint:"فكرة المسلسل، قائمة الحلقات، والحلقة الأولى",spec:"مسلسل: في outline ضع قائمة الحلقات (الحلقة ١… مع ملخص سطرين لكل حلقة) وأقواس الشخصيات. المشاهد المكتوبة كاملة هي افتتاحية الحلقة الأولى فقط، واذكر ذلك في scope_note."},
+{id:"social",name:"محتوى منصات التواصل",hint:"تصوير عمودي، خطّاف في أول ثانيتين، إيقاع سريع",spec:"محتوى منصات التواصل: تصوير عمودي 9:16، خطّاف بصري أو جملة في أول ثانيتين، إيقاع سريع بقطع متكرر، نص على الشاشة عند الحاجة، وقفلة قابلة للمشاركة أو للتعليق."},
+{id:"story",name:"قصة اجتماعية",hint:"دراما يومية قريبة ولحظة إنسانية",spec:"قصة اجتماعية: دراما يومية من البيت أو الحي أو العمل، شخصيات قريبة من الناس، صراع داخلي أو عائلي واقعي، ولحظة إنسانية صادقة بلا وعظ."},
+{id:"aware",name:"فيديو توعوي",hint:"مشكلة ملموسة وسلوك بديل بلا وعظ",spec:"فيديو توعوي: موقف ملموس يكشف المشكلة، أثرها على الناس، ثم سلوك بديل واضح وقابل للتطبيق، ورسالة ختامية قصيرة بلا وعظ مباشر أو تخويف مبالغ."}
+];
+const DIALECTS=[
+{id:"najdi",name:"النجدية",reg:"الرياض، القصيم، الوشم، سدير",q:"وش تسوي الحين؟",guide:"أدوات شائعة: وش، ليه/وراك، الحين، أبي (أشيع من أبغى)، ودّي، ترى، زين، مير (بمعنى لكن)، عاد، تكفى، يا رجّال، قاعد + فعل للاستمرار، بـ للمستقبل (بروح)، ذا/ذي/ذولا، هاه. قد تُنطق كاف المؤنث «تس» عند كبار السن (عليتس) فاستعملها بقلة وبقصد. الجمل قصيرة، والتهكم جاف، والمبالغة هادئة."},
+{id:"hijazi",name:"الحجازية",reg:"جدة، مكة، المدينة، الطائف",q:"إيش بتسوي دحين؟",guide:"أدوات شائعة: إيش، ليش، فين، دحين، كدا، أبغى، مرّة (بمعنى جداً)، لسّا، زي، عشان، إيوه، يا شيخ، يا عم، يا واد، طيب، خلاص، حـ للمستقبل (حروح)، بـ للاستمرار، هادا/هادي/هادولا، حق للملكية (حقي)، عفارم للمدح. يُنطق الثاء تاءً أو سيناً والذال دالاً أو زاياً عند الحضر (تلاتة، هادا). الإيقاع أسرع ومرح، والمخاطبة ملطّفة."},
+{id:"south",name:"الجنوبية",reg:"عسير، الباحة، جازان، نجران",q:"وش تسوي ذلحين؟",guide:"الجنوب لهجات متعددة؛ اختر بيئة فرعية واحدة (مثلاً أبها في عسير) والتزم بها، واذكرها في dialect للشخصية. من الشائع في عسير: ذلحين (الآن)، وش، يا ذا، والتعابير الجبلية الريفية. في بعض لهجات تهامة وجازان تأتي «ام» بدل «ال» (امسيارة) — لا تستخدمها إلا لشخصية من تلك البيئة. تجنب الكاريكاتير والمبالغة في النطق."},
+{id:"north",name:"الشمالية",reg:"حائل، الجوف، تبوك، الحدود الشمالية",q:"وش تسوّي هالحين؟",guide:"قريبة من النجدية مع ملامح بدوية: وش، هالحين، يا ولد، علومك (للسؤال عن الأحوال)، الله يحييك، أبي. الجمل قصيرة والنبرة فخمة وكريمة. في تبوك والجوف تأثر بمفردات شامية في بعض البيئات. استعمل الخصائص الصوتية المحلية بقصد ودون مبالغة."},
+{id:"east",name:"الشرقية",reg:"الأحساء، القطيف، الدمام، الخبر",q:"شنو تسوي الحين؟",guide:"قريبة من لهجات الخليج: شنو/شنهو، ليش، الحين، أبي، زين، إي (نعم)، ياخي، وكاف المؤنث «چ» في بعض البيئات (شلونچ)، والياء بدل الجيم في بعضها (ريّال). الدمام والخبر مدنيتان مختلطتان، والأحساء والقطيف لهما خصوصيات دقيقة فلا تعمّم بينها."},
+{id:"white",name:"السعودية البيضاء",reg:"مفهومة في كل مناطق المملكة",q:"إيش تسوي الحين؟",guide:"لهجة حضرية مشتركة يفهمها الجميع ويستخدمها الإعلام: وش/إيش، الحين، أبغى/أبي، ليش، مرّة، يعني، خلاص، تمام، طيب، يا جماعة، ترى. تجنب المفردات المحلية جداً، ولا تقترب من الفصحى."},
+{id:"auto",name:"خل مسرود يختار اللهجة الأنسب",reg:"حسب مكان القصة وجمهورها",q:"",guide:"اختر اللهجة الأنسب لمكان القصة وشخصياتها وجمهورها، واذكرها في dialect_used مع سبب قصير في dialect_reason، ثم التزم بها."}
+];
+const STYLES=["كوميديا المواقف","كوميديا ساخرة","كوميديا سوداء","دراما اجتماعية","تشويق وغموض","إثارة","رومانسي","واقعي","عاطفي","عبثي","إعلاني إبداعي"];
+const DURS=[[15,"١٥ ثانية"],[30,"٣٠ ثانية"],[60,"٦٠ ثانية"],[180,"٣ دقائق"],[300,"٥ دقائق"],[600,"١٠ دقائق"],[900,"١٥ دقيقة"],[1800,"٣٠ دقيقة"],[3600,"٦٠ دقيقة"],[0,"مخصص"]];
+const AUDS=["الأطفال","الشباب","العائلات","المجتمع السعودي العام","جمهور متخصص","عملاء علامة تجارية","جمهور إعلاني محدد"];
+const IDEAS=[
+"موظف سعودي يحاول يقنع مديره أنه يشتغل عن بعد، لكن كل مرة يكتشف المدير أنه في مكان مختلف…",
+"جدّ يرفض قهوة حفيدته المختصة، وهي تبي تحط وصفته في منيو مقهاها",
+"أربعة زملاء من أربع مناطق يسكنون شقة واحدة في الرياض",
+"أم تحاول تعلّم أبوها يستخدم تطبيق البنك قبل العيد",
+"شاب يتأخر كل يوم عن الدوام بسبب زحمة الطريق ويكتشف حلاً غير متوقع"
+];
+/* beats: ["a",نص] وصف | ["d",شخصية,أداء,حوار] | ["v",صوت,نص] | ["s",نص على الشاشة] */
+const DEMOS=[
+{id:"demo-sketch",name:"الدوام المرن",type:"sketch",dialect:"najdi",styles:["كوميديا المواقف"],dur:180,aud:"المجتمع السعودي العام",
+idea:"موظف سعودي يحاول يقنع مديره أنه يشتغل عن بعد، لكن كل مرة يكتشف المدير أنه في مكان مختلف…",
+s:{title:"الدوام المرن",logline:"موظف يكذب بثقة على مديره في كل مكالمة فيديو، حتى يكتشف أن مديره يمارس نفس اللعبة… في نفس المكان.",genre:"كوميديا مواقف — سكيتش",location:"الرياض وضواحيها",
+synopsis:"فهد موظف تسويق يعمل عن بعد، ويحرص أن يبدو مشغولاً أمام مديره أبو خالد. في الصباح تفضحه أمه من خارج الكادر، وفي العصر يفضحه جمل يقطع الخلفية الافتراضية في كشتة البر، وفي الليل يرد على المدير من وسط عرضة في زواج ابن عمه. هناك تنقلب اللعبة: المدير نفسه في نفس الزواج، والاثنان يتفقان بنظرة واحدة على قاعدة سعودية قديمة: ما شفتك ولا شفتني.",
+message:"الدوام المرن… مرن على الكل.",
+analysis:{core:"كذبة صغيرة تتضخم مع كل مكالمة حتى تنقلب على صاحبها ثم على من يراقبه.",conflict:"فهد يحاول الحفاظ على صورة الموظف المنضبط، والواقع (الأم، البر، الزواج) يقتحم الكاميرا كل مرة.",message:"الرقابة الشديدة تولّد التمثيل، والصدق المتبادل أريح للجميع.",potential:"قابل للتحول إلى سلسلة حلقات قصيرة لكل مكان جديد يرد منه فهد.",weaknesses:["الفكرة الأصلية تكرر نفس النكتة في كل مرة دون تصعيد واضح","لا توجد مفاجأة تقلب الموقف في النهاية"],improvements:["تصعيد الأماكن من البيت إلى البر إلى زواج، كل مكان أصعب في إخفائه","قلب الطاولة: المدير يمارس نفس اللعبة","ربط القفلة بعرف سعودي في حفظ ماء الوجه بدل نكتة لفظية"]},
+characters:[
+{n:"فهد",age:"٢٩",role:"البطل — موظف تسويق",pers:"اجتماعي، لا يفوّت مناسبة، يكذب بثقة عالية وارتجال سريع",speech:"جمل قصيرة سريعة، يبرر كل شيء بمصطلحات شركات",dia:"نجدية — الرياض",motive:"يبي يحافظ على حياته الاجتماعية بدون ما يخسر وظيفته",rel:"موظف عند أبو خالد، ابن أم فهد، صديق سعد"},
+{n:"أبو خالد",age:"٥٢",role:"المدير",pers:"هادئ، دقيق الملاحظة، يحب مكالمات الفيديو، ويخفي جانباً مرحاً",speech:"بطيء ومتأنٍ، أسئلة قصيرة تحرج من غير ما يرفع صوته",dia:"نجدية — الرياض",motive:"يبي يتأكد أن الفريق شغّال… ويبي يحضر الزواج بعد",rel:"مدير فهد"},
+{n:"أم فهد",age:"٥٥",role:"الأم — صوت من خارج الكادر",pers:"حنونة وحازمة، الفطور عندها خط أحمر",speech:"نداء عالي من آخر البيت",dia:"نجدية",motive:"ولدها يفطر",rel:"أم فهد"},
+{n:"سعد",age:"٣٠",role:"صديق فهد في الكشتة",pers:"كريم وصوته عالي ولا يعرف معنى اجتماع",speech:"عفوي، يقاطع",dia:"نجدية — القصيم",motive:"يبي الكشتة تنجح",rel:"صديق فهد"}],
+outline:[{label:"التمهيد",text:"مكالمة الصباح: فهد يرسّخ كذبة أنه يشتغل من الساعة سبع، وأمه تفضحه."},{label:"التصعيد",text:"مكالمة العصر من البر: خلفية افتراضية وجمل يمر في منتصف المكتب."},{label:"الذروة",text:"مكالمة الليل من وسط العرضة: فهد يسميها ورشة عمل، والمدير يسمع نفس الطبول."},{label:"القفلة",text:"المدير في نفس الزواج. نظرة، ثم اتفاق صامت: ما شفتك ولا شفتني."}],
+scenes:[
+{ie:"داخلي",place:"غرفة نوم فهد",time:"صباح",beats:[
+["a","لابتوب فوق طاولة الكوي. فهد بثوب مكوي وشماغ من فوق، وبنطلون بيجامة مخطط من تحت. يرفع كوب القهوة قدام الكاميرا كأنه دليل إثبات."],
+["d","أبو خالد","على الشاشة، نظارته على طرف خشمه","صباح الخير يا فهد. وش وضع العرض؟"],
+["d","فهد","","صباح النور يا أبو خالد. والله من الساعة سبع وأنا قاعد عليه، ما رفعت راسي."],
+["d","أبو خالد","","سبع؟ زين زين. مير وراك الإضاءة عندك كأنك بغرفة نوم؟"],
+["d","فهد","يضحك ضحكة قصيرة","هذي إضاءة دافية. يقولون ترفع الإنتاجية… دراسة يابانية."],
+["d","أم فهد","من خارج الكادر","فهـــد! الفطور برد! وش فيك ما تقوم؟"],
+["a","فهد يكتم الصوت بسرعة، يعدّ لثلاثة بأصابعه، ثم يفكّه."],
+["d","فهد","","سمّ يا أبو خالد، تقطّع الصوت عندي."],
+["d","أبو خالد","","مين اللي يقول الفطور برد؟"],
+["d","فهد","","ذا… تنبيه من البرنامج. النسخة الجديدة تذكّرك بالبريك."],
+["d","أبو خالد","يميل للكاميرا","برنامج يعرف اسمك؟"],
+["d","فهد","بثقة كاملة","ذكاء اصطناعي يا أبو خالد. الشركات سبقتنا بمراحل."]],
+vis:"كادر ثابت بزاوية كاميرا اللابتوب. نقطع للقطة واسعة واحدة تكشف البيجامة بعد جملة «ما رفعت راسي»."},
+{ie:"خارجي",place:"البر — كشتة",time:"العصر",beats:[
+["a","خيمة ونار ودلّة على الجمر. سعد يشوي. فهد على كرسي رحلات، اللابتوب فوق كرتون مويه، وخلفية افتراضية لمكتب زجاجي. الريح تحرك أطراف الخلفية فتظهر الخيمة وتختفي."],
+["d","سعد","بصوت عالي","فهد! الشاي جاهز. تبيه بنعناع ولا سادة؟"],
+["d","فهد","يهمس بحدة","وطّ صوتك! عندي اجتماع."],
+["d","أبو خالد","","فهد، ترى الخلفية حقتك تتحرك."],
+["d","فهد","","إيه، هذي خلفية تفاعلية. المكتب الجديد مكيّفه قوي."],
+["a","جمل يمر ببطء خلف فهد، يشق الخلفية الافتراضية نصين. رأس الجمل يظهر وسط «المكتب الزجاجي» ويمضغ."],
+["d","أبو خالد","يقرّب وجهه من الشاشة","فهد… وش ذا اللي وراك؟"],
+["d","فهد","بدون ما يلتفت","هذي لوحة. فن معاصر. الإدارة حاطتها للتحفيز."],
+["d","أبو خالد","","اللوحة تمضغ؟"],
+["d","فهد","بعد صمت","لوحة تفاعلية بعد."]],
+vis:"لقطة الشاشة مع عيوب الخلفية الافتراضية حقيقية لا مؤثر لاحق. لقطة عكسية واسعة تكشف البر كاملاً عند ظهور الجمل."},
+{ie:"داخلي",place:"قاعة زواج — قسم الرجال",time:"ليل",beats:[
+["a","طبول العرضة. صفوف رجال بالبشوت والسيوف. فهد بثوب العرس وبشت، منزوي عند عمود، الجوال على أذن وإصبعه في الأذن الثانية."],
+["d","فهد","يرفع صوته عشان يسمع","إيه يا أبو خالد، أسمعك!"],
+["d","أبو خالد","من الجوال، والطبول نفسها تُسمع عنده","وش هالأصوات يا فهد؟"],
+["d","فهد","","ورشة عمل. «الإيقاع في التسويق». جماعة مختصين."],
+["d","أبو خالد","بعد لحظة","غريبة… حتى أنا عندي نفس الإيقاع."],
+["a","فهد يرفع راسه ببطء. على بعد صفّين، أبو خالد ببشت وسيف، الجوال على أذنه، يناظره. الطبول تكمل. لا أحد منهما يتحرك."],
+["d","أبو خالد","في الجوال، بهدوء","نكمل الاجتماع بكرة؟"],
+["d","فهد","في الجوال","إن شاء الله… وترى ما شفتني."],
+["d","أبو خالد","","ولا أنت شفتني."],
+["a","يقفلون الجوالات في نفس اللحظة. أبو خالد يأشّر له بعينه نحو صف العرضة. يدخلون الصف جنب بعض، ويرفعون السيوف مع الإيقاع."],
+["s","الدوام المرن… مرن على الكل."]],
+vis:"لقطة متقاطعة (شاشة مقسومة) للجوالين ثم قطع حاد لنظرة الاثنين عبر القاعة. الختام لقطة متوسطة لهم في الصف."}],
+ending:"المدير يُكشف في نفس الزواج، فيتحول الصراع إلى اتفاق صامت ودخول مشترك في العرضة.",
+directing:["إيقاع سريع في المشهدين الأولين، ثم إبطاء متعمد في لحظة النظرة","الكوميديا من جدية فهد في التبرير لا من الإيماءات المبالغة","الأصوات خارج الكادر (الأم، سعد، الطبول) هي محرك الكشف في كل مشهد"],
+review:[{k:"تماسك الأحداث",ok:1,note:"كل مشهد يكشف نفس الكذبة في مكان أصعب، والقفلة تقلبها."},{k:"طبيعية الحوار",ok:1,note:"جمل قصيرة، لا شرح للنكتة."},{k:"ملاءمة اللهجة",ok:1,note:"نجدية متسقة بين الشخصيات (وش، وراك، مير، ترى، زين)."},{k:"عدم وجود تناقضات",ok:1,note:"لا تناقض في الزمن أو الأماكن."},{k:"قوة البداية والنهاية",ok:1,note:"البداية بصرية (البيجامة) والنهاية قلب أدوار."},{k:"ملاءمة المدة",ok:1,note:"ثلاثة مشاهد قصيرة تناسب ٣ دقائق تقريباً."},{k:"احترام الثقافة السعودية",ok:1,note:"العرضة والكشتة واجهة احتفاء لا سخرية، والقفلة مبنية على عرف حفظ ماء الوجه."}],
+prod:[{shots:["لقطة شاشة ثابتة (زاوية اللابتوب)","لقطة واسعة تكشف البيجامة","لقطة قريبة للكوب"],cam:"ثابتة، مع قطع مفاجئ للواسعة",sfx:["نداء الأم من آخر البيت","صوت كتم الميكروفون"],music:"بدون موسيقى؛ صمت مكتبي مصطنع",set:"غرفة نوم بإضاءة صفراء، طاولة كوي",ward:"ثوب وشماغ من فوق، بيجامة مخططة من تحت"},
+{shots:["لقطة شاشة مع الخلفية الافتراضية","لقطة عكسية واسعة للبر","لقطة متوسطة للجمل"],cam:"حركة بطيئة جانبية تكشف الجمل",sfx:["ريح","طقطقة الحطب","مضغ الجمل"],music:"إيقاع خفيف مكتوم يتوقف عند ظهور الجمل",set:"خيمة، نار، دلّة، كرسي رحلات، كرتون مويه",ward:"ثوب شتوي وفروة"},
+{shots:["لقطة واسعة للعرضة","متوسطة لفهد عند العمود","شاشة مقسومة للمكالمة","قطع متبادل للنظرات","متوسطة للاثنين في الصف"],cam:"كاميرا محمولة وسط العرضة ثم ثبات تام لحظة النظرة",sfx:["طبول العرضة","الشيلات"],music:"إيقاع العرضة نفسه موسيقى المشهد",set:"قاعة أفراح، صفوف سيوف",ward:"بشوت وسيوف عرضة"}]},
+variants:{funny:{i:2,why:"قفلة أكثر إضحاكاً: المدير يمسك المايك في الزواج",scene:{ie:"داخلي",place:"قاعة زواج — قسم الرجال",time:"ليل",beats:[
+["a","طبول العرضة. فهد بثوب العرس وبشت، منزوي عند عمود، الجوال على أذنه."],
+["d","فهد","يرفع صوته","إيه يا أبو خالد، أسمعك!"],
+["d","أبو خالد","من الجوال، والطبول نفسها تُسمع عنده","وش هالأصوات يا فهد؟"],
+["d","فهد","","ورشة عمل. «الإيقاع في التسويق». جماعة مختصين."],
+["d","أبو خالد","","زين… ثواني بس."],
+["a","الطبول تهدأ فجأة. على المنصة، أبو خالد يمسك المايك — هو أبو العريس."],
+["d","أبو خالد","في المايك، بصوت يملأ القاعة","حيّاكم الله كلكم، شرفتونا… وأخص بالترحيب فهد، اللي معنا من الساعة سبع… ما رفع راسه."],
+["a","كل القاعة تلتفت لفهد. فهد يرفع السيف بخجل، ويبتسم ابتسامة موظف في تقييم سنوي."],
+["d","سعد","يطلع من بين الصفوف، بصوت عالي","فهد! الشاي جاهز!"],
+["s","الدوام المرن… مرن على الكل."]],vis:"لقطة واسعة للقاعة كاملة تلتفت في نفس اللحظة، ثم قطع لوجه فهد."}}}},
+
+{id:"demo-ad",name:"فرن الحارة — إعلان",type:"ad",dialect:"hijazi",styles:["كوميديا المواقف","إعلاني إبداعي"],dur:30,aud:"العائلات",
+idea:"إعلان لتطبيق «فرن الحارة» (علامة افتراضية) يوصل المخبوزات الطازجة من مخابز الحي في جدة خلال ٢٠ دقيقة.",
+brand:{brand:"فرن الحارة",product:"تطبيق يوصل العيش والمخبوزات الطازجة من مخابز الحي",edge:"من فرن حارتك لين بابك خلال ٢٠ دقيقة، وهو لسّا حار",aud:"العائلات في جدة",msg:"نفس العيش اللي تعرفه… بدون طابور",plat:["Instagram","TikTok"]},
+s:{title:"عيش زمان",logline:"جدّ لا يأكل إلا من فرن الحارة القديم، وحفيد يحل المشكلة بتطبيق… ثم يكتشف أن جده سبقه.",genre:"إعلان تجاري — كوميديا مواقف عائلية",location:"بيت عائلة في جدة",
+synopsis:"صباح جمعة في جدة. الجد صالح يرفض العيش البايت ويصرّ على عيش فرن سعيد في الحارة، والطابور هناك لين آخر الشارع. يوسف يطلب من «فرن الحارة»، ويوصل العيش حاراً خلال دقائق. الجد يمدح حفيده على «وقوفه في الطابور»… ثم يبتسم لإشعار في جواله: طلبه هو أيضاً في الطريق.",
+message:"فرن الحارة: نفس العيش اللي تعرفه… بدون طابور.",
+analysis:{core:"الحنين لطعم الحارة لا يتعارض مع الراحة.",conflict:"الجد يريد عيش الفرن القديم، والعائلة لا تريد الطابور.",message:"التطبيق يوصلك بنفس مخبزك القديم.",potential:"سلسلة إعلانات لأحياء مختلفة بنفس الجد.",weaknesses:["خطر أن يبدو التطبيق بديلاً عن المخبز المحلي"],improvements:["التطبيق يوصل من المخبز نفسه، فيصبح حليفاً للحارة لا منافساً","القفلة تكشف أن الجد يستخدم التطبيق أيضاً"]},
+characters:[{n:"الجد صالح",age:"٧٥",role:"صاحب الذوق الصارم",pers:"عنيد بحب، فخور بحارته",speech:"حاسم وبطيء",dia:"حجازية — جدة",motive:"عيش زي زمان",rel:"جد يوسف"},{n:"يوسف",age:"٢٢",role:"الحفيد",pers:"عملي وسريع البديهة",speech:"سريع وملطّف",dia:"حجازية — جدة",motive:"يفطّر جده بدون طابور",rel:"حفيد صالح"},{n:"أم يوسف",age:"٤٨",role:"الأم",pers:"تدير البيت بعينها",speech:"همس حازم",dia:"حجازية",motive:"فطور الجمعة يمشي",rel:"أم يوسف"}],
+outline:[{label:"الخطّاف ٠:٠٠–٠:٠٣",text:"الجد يرفض العيش: «مين اللي جاب العيش دا؟»"},{label:"المشكلة ٠:٠٣–٠:٠٩",text:"عيش فرن سعيد أو لا فطور، والطابور طويل."},{label:"المنتج ٠:٠٩–٠:١٦",text:"يوسف يطلب من التطبيق من فرن سعيد نفسه."},{label:"الكشف ٠:١٦–٠:٢٤",text:"العيش يوصل حاراً، والجد يمدح «وقوف» يوسف في الطابور."},{label:"القفلة ٠:٢٤–٠:٣٠",text:"إشعار في جوال الجد: طلبه هو في الطريق."}],
+scenes:[
+{ie:"داخلي",place:"اللقطة ١ — سفرة الفطور (٠:٠٠–٠:٠٣)",time:"صباح الجمعة",beats:[["a","لقطة قريبة: يد الجد ترفع رغيف عيش وتقلّبه بخيبة."],["d","الجد صالح","","مين اللي جاب العيش دا؟"],["a","الكل يتجمد."]],vis:"لقطة قريبة جداً من أعلى، تصوير عمودي."},
+{ie:"داخلي",place:"اللقطة ٢ — السفرة (٠:٠٣–٠:٠٩)",time:"صباح الجمعة",beats:[["d","الجد صالح","يحط الرغيف","دا عيش بايت. أنا ما آكل إلا من فرن سعيد، زي زمان."],["d","أم يوسف","تهمس ليوسف","شوف لك حل. جدك ما حيفطر."],["d","يوسف","يهمس","يمّه، دحين الساعة عشرة. الطابور هناك لين آخر الشارع!"]],vis:"لقطة متوسطة للثلاثة، ثم قريبة لوجه يوسف."},
+{ie:"داخلي",place:"اللقطة ٣ — المطبخ (٠:٠٩–٠:١٦)",time:"صباح الجمعة",beats:[["a","يوسف يفتح تطبيق «فرن الحارة». على الشاشة: «مخبز سعيد — حارة البلد». يضغط اطلب."],["s","من فرن حارتك… لين بابك في ٢٠ دقيقة"],["a","قطع: جرس الباب. يوسف يفتح، الكيس يطلع منه بخار."]],vis:"إدخال شاشة الجوال بحجم كامل، ثم قطع سريع على الجرس."},
+{ie:"داخلي",place:"اللقطة ٤ — السفرة (٠:١٦–٠:٢٤)",time:"صباح الجمعة",beats:[["a","الجد يقطع الرغيف، البخار يطلع، يشمّه وعيونه تلمع."],["d","الجد صالح","","إيوه! هادا هوا. ريحة فرن سعيد. مين وقف في الطابور؟"],["d","يوسف","يخبّي الجوال ورا ظهره","أنا يا جدي… رحت بدري."],["d","الجد صالح","","عفارم عليك. إنت الوحيد في البيت اللي لسّا فيه خير."]],vis:"لقطة قريبة جداً للبخار، ثم متوسطة لوجه يوسف المحرج."},
+{ie:"داخلي",place:"اللقطة ٥ — السفرة (٠:٢٤–٠:٣٠)",time:"صباح الجمعة",beats:[["a","جوال الجد يرنّ بإشعار: «طلبك من مخبز سعيد في الطريق». الجد يقلب الجوال على وجهه بهدوء ويبتسم."],["d","الجد صالح","لنفسه","الطلب التاني… على حسابي."],["v","تعليق صوتي","فرن الحارة. نفس العيش اللي تعرفه… بدون طابور."],["s","فرن الحارة — حمّل التطبيق"]],vis:"لقطة قريبة للجوال ثم لابتسامة الجد. الشعار على خلفية الفرن."}],
+ending:"الجد كان يستخدم التطبيق أيضاً؛ القفلة تجعل المنتج سرّاً مشتركاً بين الأجيال.",
+directing:["تصوير عمودي 9:16 مناسب لإنستغرام وتيك توك","ألوان دافئة لبخار العيش، وإضاءة صباح جمعة","المنتج يظهر مرة واحدة كحل، ومرة كمفاجأة في القفلة"],
+review:[{k:"تماسك الأحداث",ok:1,note:"خمس لقطات متصلة السبب والنتيجة."},{k:"طبيعية الحوار",ok:1,note:"حوار قصير يناسب ٣٠ ثانية."},{k:"ملاءمة اللهجة",ok:1,note:"حجازية جداوية: دا، دحين، حيفطر، هادا هوا، عفارم، لسّا."},{k:"عدم وجود تناقضات",ok:1,note:"لا يوجد."},{k:"قوة البداية والنهاية",ok:1,note:"خطّاف في أول ثانيتين، وقفلة مفاجئة."},{k:"ملاءمة المدة",ok:1,note:"خمس لقطات بتوقيت محسوب."},{k:"احترام الثقافة السعودية",ok:1,note:"احترام الكبير ومخبز الحي حاضر في منطق القصة."}]},
+variants:{ending:{i:4,why:"نهاية بديلة: الجد يكشف الحيلة ويطلب أن يتعلم",scene:{ie:"داخلي",place:"اللقطة ٥ — السفرة (٠:٢٤–٠:٣٠)",time:"صباح الجمعة",beats:[["a","الجد يمد يده بهدوء خلف ظهر يوسف ويسحب الجوال. يناظر الشاشة، ثم يناظر يوسف."],["d","الجد صالح","","طابور، هاه؟"],["d","يوسف","يبتلع ريقه","يا جدي…"],["d","الجد صالح","يعطيه جواله هو","نزّلو لي. ومن بكرة… أنا اللي أطلب."],["v","تعليق صوتي","فرن الحارة. نفس العيش اللي تعرفه… بدون طابور."],["s","فرن الحارة — حمّل التطبيق"]],vis:"لقطة قريبة لليد تسحب الجوال، ثم متوسطة لابتسامة الجد."}}}},
+
+{id:"demo-short",name:"آخر فنجال",type:"short",dialect:"white",styles:["دراما اجتماعية","عاطفي"],dur:300,aud:"العائلات",
+idea:"جدّ يرفض قهوة حفيدته المختصة، وهي تبي تحط وصفته في منيو مقهاها",
+s:{title:"آخر فنجال",logline:"باريستا شابة تريد وصفة قهوة جدها لمقهاها المختص، وجدّ يرى أن القهوة تُصبّ ولا تُباع.",genre:"دراما اجتماعية عائلية — فيلم قصير",location:"الرياض",
+synopsis:"ريم عادت من دراستها وافتتحت مقهى مختصاً، لكن المقهى بلا روح. تطلب وصفة قهوة جدها أبو ناصر فيرفض: القهوة ما تنباع. تستعير دلته القديمة من جدتها سراً، وتفتح في المقهى ركناً على هيئة مجلس. يأتي الجد دون موعد، يرى دلته، ويجلس. تصب له، فلا يهز الفنجال. مرة وثانية وثالثة. وحين يسأله شاب لماذا لا يهز الفنجال يقول: اللي يهز الفنجال شبعان… وأنا ما شبعت.",
+message:"العادة لا تموت حين تتغير أوانيها؛ القهوة ما تنباع… بس المجلس يكبر.",
+analysis:{core:"صراع أجيال حول معنى الضيافة.",conflict:"ريم تريد تحويل الإرث إلى منتج، والجد يخاف أن يتحول الكرم إلى سلعة.",message:"الجوهر هو المجلس لا الوصفة.",potential:"فيلم مهرجانات قصير بصورة هادئة ولحظة صامتة قوية.",weaknesses:["خطر الوعظ لو قال الجد رسالته صراحة","الحل قد يبدو سهلاً لو قبل الجد بسرعة"],improvements:["قبول الجد يأتي بفعل (عدم هز الفنجال) لا بخطاب","الجدة وسيط صامت يحرك الأحداث"]},
+characters:[{n:"ريم",age:"٢٨",role:"البطلة — صاحبة مقهى مختص",pers:"طموحة، دقيقة، تحب جدها وتخاف تخيّبه",speech:"سريعة ومهذبة، تخلط أحياناً مصطلحات القهوة المختصة",dia:"السعودية البيضاء",motive:"تبي مقهى له روح",rel:"حفيدة أبو ناصر"},{n:"أبو ناصر",age:"٧٤",role:"الجد",pers:"كريم، صارم، قليل الكلام",speech:"أمثال وجمل قصيرة",dia:"نجدية — مقصودة لأنه من جيل الرياض القديمة",motive:"يحمي معنى القهوة",rel:"جد ريم وزوج أم ناصر"},{n:"أم ناصر",age:"٧٠",role:"الجدة",pers:"حكيمة، ترى ما لا يقال",speech:"هادئة وموجزة",dia:"نجدية",motive:"تصالح الاثنين",rel:"جدة ريم"},{n:"مشاعل",age:"٢٧",role:"شريكة ريم في المقهى",pers:"عملية وصريحة",speech:"مباشرة",dia:"السعودية البيضاء",motive:"المقهى ينجح",rel:"صديقة ريم"},{n:"شاب في المقهى",age:"٢٤",role:"زبون",pers:"فضولي",speech:"عفوي",dia:"السعودية البيضاء",motive:"يفهم",rel:"—"}],
+outline:[{label:"الفصل الأول",text:"المجلس: الجد يسخر من القهوة المختصة ويرفض إعطاء وصفته."},{label:"الفصل الثاني",text:"المقهى بلا روح، ثم الجدة تعطي ريم الدلة القديمة."},{label:"الفصل الثالث",text:"ركن المجلس في المقهى؛ الجد يأتي، يشرب، ولا يهز الفنجال."}],
+scenes:[
+{ie:"داخلي",place:"مجلس بيت الجد",time:"مغرب",beats:[["a","الجد يصب القهوة من دلة نحاسية قديمة. ريم جنبه تريه صور مقهاها على الجوال: ميزان، أكواب زجاجية، قمع تقطير."],["d","أبو ناصر","يدقق في الصورة","وش ذا الميزان؟ تزنين القهوة؟"],["d","ريم","","بالجرام يا جدي. عشان تطلع كل مرة نفس الطعم."],["d","أبو ناصر","","القهوة تنوزن بالعين يا بنتي. مب بالمختبر."],["d","ريم","بتردد","طيب… ودي أحط قهوتك في المنيو. «قهوة جدي». بنفس الهيل والزعفران حقك."],["a","الجد يوقف الصب. يحط الدلة على الجمر."],["d","أبو ناصر","","القهوة ما تنباع. القهوة تنصب."]],vis:"إضاءة المغرب من النافذة، لقطات ثابتة طويلة. الدلة في مقدمة الكادر دائماً."},
+{ie:"داخلي",place:"مقهى ريم",time:"نهار",beats:[["a","مقهى أنيق وهادئ. زبونان كل واحد على لابتوبه. ريم تجرب وصفة هيل للمرة العاشرة وتسكبها في الحوض."],["d","مشاعل","","الطعم حلو. بس ما فيه شي… تعرفين وش أقصد."],["d","ريم","","أعرف. فيه شي ناقص وما أعرف وش هو."],["a","ريم تناظر صورة قديمة على جوالها: جدها شاب، وفي يده نفس الدلة."]],vis:"ألوان باردة ونظيفة في المقهى، على عكس دفء المجلس."},
+{ie:"داخلي",place:"بيت الجد — المطبخ",time:"ليل",beats:[["a","ريم تهمس لجدتها. الجدة تفتح خزانة وتطلع الدلة النحاسية، تمسحها بطرف شيلتها."],["d","أم ناصر","","خذيها. بس ترى جدك يعرف دلته من صوتها."],["d","ريم","","بيزعل؟"],["d","أم ناصر","تبتسم","اللي يزعل ما يقعد خمسين سنة يصب لكل من دخل."]],vis:"لقطة قريبة لليدين على الدلة."},
+{ie:"داخلي",place:"مقهى ريم — ركن المجلس",time:"مساء",beats:[["a","ركن جديد في المقهى: جلسة أرضية ومساند. شباب وبنات يجلسون متقابلين بدون لابتوبات. ريم تصب من الدلة النحاسية."],["a","الباب يفتح. الجد يدخل ببطء، والجدة خلفه. يتوقف حين يرى الدلة. صمت."],["a","ريم تمشي له، تمسك الدلة باليسار والفنجال باليمين، وتصب له أول فنجال."],["a","الجد يشرب. يمد الفنجال ولا يهزه. تصب مرة ثانية. يشرب، يمده، لا يهزه. ثالثة."],["d","شاب في المقهى","بفضول","يا عم، ليش ما تهز الفنجال؟"],["d","أبو ناصر","دون أن يرفع عينه عن ريم","اللي يهز الفنجال شبعان… وأنا ما شبعت."]],vis:"المشهد شبه صامت. لا موسيقى حتى الفنجال الثالث."},
+{ie:"خارجي",place:"باب المقهى",time:"ليل",beats:[["a","الجد يلبس نعاله عند الباب. ريم تمد له الدلة."],["d","ريم","","دلتك يا جدي."],["d","أبو ناصر","يدفع يدها بلطف","خليها عندك. القهوة ما تنباع… بس المجلس يكبر."],["a","يمشي مع الجدة في الشارع. ريم تلتفت: فوق الركن لوحة صغيرة مضاءة: «مجلس الجد»."]],vis:"لقطة واسعة للشارع ليلاً، ثم قريبة للوحة."}],
+ending:"الجد يقبل بفعل صامت (عدم هز الفنجال) ثم يترك الدلة لريم.",
+directing:["تقابل بصري بين دفء المجلس وبرودة المقهى، ثم يلتقيان في الركن","العادات (الصب باليمين، هز الفنجال) جزء من الحبكة لا ديكور","الحوار قليل، والصمت هو الذروة"],
+review:[{k:"تماسك الأحداث",ok:1,note:"كل مشهد يدفع ريم خطوة نحو الحل."},{k:"طبيعية الحوار",ok:1,note:"قليل ومقتصد."},{k:"ملاءمة اللهجة",ok:1,note:"ريم بلهجة بيضاء، والجد بنجدية مقصودة تعكس الجيل."},{k:"عدم وجود تناقضات",ok:1,note:"لا يوجد."},{k:"قوة البداية والنهاية",ok:1,note:"تبدأ بالدلة وتنتهي بها."},{k:"ملاءمة المدة",ok:1,note:"خمسة مشاهد تناسب ٥ دقائق."},{k:"احترام الثقافة السعودية",ok:1,note:"آداب القهوة مقدمة بدقة واحترام."}]},
+variants:{ending:{i:4,why:"نهاية بديلة: الجد يصبح هو من يصب في المقهى",scene:{ie:"داخلي",place:"مقهى ريم — ركن المجلس",time:"مساء الجمعة التالية",beats:[["a","الركن مزدحم. الجد يجلس في صدر المجلس، والدلة في يده، يصب للشباب واحداً واحداً."],["d","مشاعل","تهمس لريم","هذا اللي كان ناقص؟"],["d","ريم","تبتسم","هذا اللي كان ناقص."],["d","أبو ناصر","لشاب يهز فنجاله بسرعة","على هونك يا ولدي. القهوة مب سباق."]],vis:"لقطة واسعة دافئة للمجلس الممتلئ."}}}},
+
+{id:"demo-series",name:"شقة ٤",type:"series",dialect:"white",styles:["كوميديا المواقف","واقعي"],dur:1800,aud:"الشباب",
+idea:"أربعة زملاء من أربع مناطق يسكنون شقة واحدة في الرياض",
+s:{title:"شقة ٤",logline:"أربعة موظفين جدد من أربع مناطق يتشاركون شقة واحدة في الرياض، ويكتشفون أن الفرق بينهم أصغر من الفرق بين توقعاتهم.",genre:"مسلسل كوميديا مواقف — ٨ حلقات × ٣٠ دقيقة",location:"الرياض — حي سكني",
+synopsis:"سلطان من القصيم، وعمر من جدة، وعبدالإله من أبها، وحسن من الأحساء، يُعيَّنون في نفس الشركة ويُسكَّنون في شقة واحدة. كل حلقة تبدأ بسوء فهم صغير وتنتهي بعادة جديدة تخص البيت كله.",
+message:"المملكة أوسع من لهجة واحدة، والبيت يتسع للجميع.",
+analysis:{core:"التنوع الإقليمي داخل مساحة ضيقة.",conflict:"عادات وتوقعات مختلفة في الأكل والنوم والضيافة والوقت.",message:"الاختلاف مادة للضحك لا للتنافر.",potential:"موسمان أو أكثر، وإمكانية ضيف من منطقة جديدة كل موسم.",weaknesses:["خطر الصور النمطية لكل منطقة"],improvements:["كل شخصية لها هدف شخصي لا يتعلق بمنطقتها","اللهجة تظهر في الإيقاع والمفردات لا في الكاريكاتير"]},
+characters:[{n:"سلطان",age:"٢٦",role:"محاسب",pers:"منظم، يكتب جدول تنظيف للشقة من أول يوم",speech:"جمل قصيرة حاسمة",dia:"نجدية — القصيم",motive:"يثبت نفسه في أول وظيفة",rel:"زميل الثلاثة"},{n:"عمر",age:"٢٥",role:"مصمم",pers:"اجتماعي، يحوّل أي مشكلة لحفلة",speech:"سريع وملطف",dia:"حجازية — جدة",motive:"يلقى أصحاب في مدينة جديدة",rel:"زميل الثلاثة"},{n:"عبدالإله",age:"٢٧",role:"مهندس",pers:"هادئ، مشتاق لأهله، يطبخ لهم كل جمعة",speech:"متأنٍ",dia:"جنوبية — أبها",motive:"يجمع مبلغ بيت لأهله",rel:"زميل الثلاثة"},{n:"حسن",age:"٢٦",role:"محلل بيانات",pers:"ساخر بلطف، يحب النخل والتمور ويقارن كل شيء بالأحساء",speech:"جاف ومضحك",dia:"شرقية — الأحساء",motive:"يترقى بسرعة ويرجع قريب من أهله",rel:"زميل الثلاثة"}],
+outline:[{label:"الحلقة ١ — المفتاح الرابع",text:"أربعة غرباء ومفتاح واحد ناقص. من ينام في الصالة الليلة الأولى؟"},{label:"الحلقة ٢ — جدول سلطان",text:"جدول تنظيف صارم يصطدم بجدول عمر الاجتماعي."},{label:"الحلقة ٣ — عزيمة الجمعة",text:"عبدالإله يطبخ أكلة من أبها، والضيوف أكثر من المتوقع."},{label:"الحلقة ٤ — موسم الصرام",text:"حسن يجيب كراتين تمر من مزرعة أهله، والشقة تتحول لسوق."},{label:"الحلقة ٥ — المكيف",text:"حرب درجات الحرارة بين أربع مناطق."},{label:"الحلقة ٦ — الأم في الطريق",text:"أم عمر قادمة من جدة، والكل يمثل أنه مرتب."},{label:"الحلقة ٧ — الترقية",text:"ترقية واحدة وأربعة مرشحين."},{label:"الحلقة ٨ — العيد",text:"كل واحد مسافر لأهله… أو لا."}],
+scope_note:"المسلسل بثماني حلقات؛ المكتوب كاملاً هنا افتتاحية الحلقة الأولى فقط، والباقي في قائمة الحلقات.",
+scenes:[
+{ie:"داخلي",place:"الحلقة ١ — شقة ٤ — الصالة",time:"ليل",beats:[["a","شقة فارغة إلا من أربع شنط وكنبة واحدة. سلطان واقف يقرأ ورقة العقد. عمر متمدد على الكنبة. عبدالإله يفتح نافذة. حسن يفحص المكيف."],["d","سلطان","","العقد يقول ثلاث غرف وصالة. احنا أربعة."],["d","عمر","من الكنبة","طيب أنا محجوز الصالة. قصدي الكنبة. قصدي… خلاص، أنا هنا دحين."],["d","عبدالإله","","يا رجّال ما تبي نقسمها بالقرعة؟"],["d","حسن","وهو يضرب المكيف","شنو القرعة؟ هذا المكيف ما يشتغل. أول شي المكيف."],["d","سلطان","يطلع قلم","زين. نكتب جدول."],["d","الثلاثة","بصوت واحد","لا!"]],vis:"لقطة واسعة ثابتة للصالة كمسرح، ثم قطع لكل شخصية في ردة فعلها."},
+{ie:"داخلي",place:"الحلقة ١ — شقة ٤ — المطبخ",time:"ليل",beats:[["a","عبدالإله يطلع من شنطته علبة سمن وعسل وخبز ملفوف بعناية."],["d","عبدالإله","","أمي حطت لكم عشاء. قالت ما يصير تنامون أول ليلة جوعانين."],["a","الثلاثة يتقدمون ببطء نحو المطبخ. حتى سلطان يطوي الجدول."],["d","حسن","يشم","الحين أحس إن الشقة صارت بيت."]],vis:"إضاءة دافئة للمطبخ مقابل برود الصالة الفارغة."}],
+ending:"قسمة الغرف تتأجل، والعشاء يحسم الليلة الأولى.",
+directing:["تصوير متعدد الكاميرات بأسلوب السيتكوم مع ضحك طبيعي من الموقف","كل لهجة في إيقاعها ومفرداتها، لا في المبالغة","الشقة شخصية خامسة تتغير مع الحلقات"],
+review:[{k:"تماسك الأحداث",ok:1,note:"قائمة الحلقات متدرجة."},{k:"طبيعية الحوار",ok:1,note:"لكل شخصية إيقاع."},{k:"ملاءمة اللهجة",ok:1,note:"تعدد مقصود: نجدية، حجازية، جنوبية، شرقية."},{k:"عدم وجود تناقضات",ok:1,note:"لا يوجد."},{k:"قوة البداية والنهاية",ok:1,note:"المشكلة واضحة من أول جملة."},{k:"ملاءمة المدة",ok:0,note:"المكتوب افتتاحية الحلقة الأولى فقط (نحو دقيقتين من ٣٠)."},{k:"احترام الثقافة السعودية",ok:1,note:"المناطق مقدمة بأهداف شخصية لا صور نمطية."}]},
+variants:{}}
+];
+const AD_DEMO=[
+{approach:"كوميديا المواقف",name:"عيش زمان",logline:"جدّ لا يأكل إلا من فرن الحارة، وحفيد يحل المشكلة بالتطبيق… ثم يكتشف أن جده سبقه.",hook:"«مين اللي جاب العيش دا؟»",beats:["الجد يرفض العيش البايت","الطابور لين آخر الشارع","يوسف يطلب من مخبز سعيد عبر التطبيق","العيش يوصل حاراً والجد يمدح «وقوفه في الطابور»","إشعار في جوال الجد: طلبه هو في الطريق"],integration:"التطبيق يوصل من مخبز الحي نفسه، فيصبح حليفاً للحارة",cta:"نفس العيش اللي تعرفه… بدون طابور",why:"العائلة والجد والحنين محركات قوية في جدة، والقفلة قابلة للمشاركة",demo:"demo-ad"},
+{approach:"قصة إنسانية",name:"الفرّان",logline:"العم سعيد يخبز منذ أربعين سنة لنفس الحارة، واليوم يوصل عيشه لأبناء من كبروا عليه.",hook:"يدان مغبرتان بالطحين تفتحان باب فرن قبل الفجر",beats:["الفجر في حارة البلد","العم سعيد يعرف زبائنه بالاسم","طلب يصل من رقم لا يعرفه: «لبيت أم فيصل — بنتها»","سائق التوصيل يسلّم العيش لامرأة تبتسم: «نفس ريحة بيت أمي»","العم سعيد يقرأ تقييمها ويبتسم"],integration:"التطبيق جسر بين الفرّان وأبناء زبائنه القدامى",cta:"فرن حارتك… لين بابك",why:"تبني ثقة وارتباطاً عاطفياً بالمخابز المحلية",demo:null},
+{approach:"فكرة غير متوقعة",name:"سباق البخار",logline:"كاميرا بطيئة تتابع خيط بخار يخرج من فرن في البلد ويطير فوق جدة حتى يدخل نافذة بيت في أبحر.",hook:"خيط بخار يتحدى الجاذبية",beats:["البخار يخرج من الفرن","يمر فوق الكورنيش وزحمة الطريق","يتجاوز طابوراً طويلاً","يدخل نافذة بيت ويستقر على رغيف على السفرة","طفل يقطع الرغيف: البخار لسّا موجود"],integration:"وعد التوصيل خلال ٢٠ دقيقة يتحول إلى صورة بصرية",cta:"لسّا حار",why:"لقطة بصرية لافتة تصلح لتيك توك وتُفهم بلا كلام",demo:null}
+];
+
+/* ===== محرك مسرود: منفصل عن الواجهة. واجهة واحدة، ومصدران: توليد حي عبر قدرة sample، أو وضع تجريبي ===== */
+const clone=o=>JSON.parse(JSON.stringify(o));
+const nb=b=>Array.isArray(b)?(b[0]==="d"?{k:"d",c:b[1]||"",p:b[2]||"",t:b[3]||""}:b[0]==="v"?{k:"v",c:b[1]||"",t:b[2]||""}:{k:b[0]==="s"?"s":"a",t:b[1]||""}):{k:["a","d","v","s"].includes(b&&b.k)?b.k:"a",c:String(b&&b.c||""),p:String(b&&b.p||""),t:String(b&&b.t||"")};
+const nScene=s=>({ie:String(s&&s.ie||"داخلي"),place:String(s&&s.place||""),time:String(s&&s.time||""),beats:(s&&Array.isArray(s.beats)?s.beats:[]).map(nb).filter(b=>b.t),vis:String(s&&s.vis||"")});
+const arr=(x)=>Array.isArray(x)?x:[];
+const str=x=>x==null?"":String(x);
+function nChar(c){c=c||{};return {n:str(c.n||c.name),age:str(c.age),role:str(c.role),pers:str(c.pers||c.personality),speech:str(c.speech),dia:str(c.dia||c.dialect),motive:str(c.motive),rel:str(c.rel||c.relations)}}
+function nScript(s){s=s||{};const a=s.analysis||{};return {title:str(s.title),logline:str(s.logline),genre:str(s.genre),location:str(s.location),synopsis:str(s.synopsis),message:str(s.message),
+analysis:{core:str(a.core),conflict:str(a.conflict),message:str(a.message),potential:str(a.potential),weaknesses:arr(a.weaknesses).map(str),improvements:arr(a.improvements).map(str)},
+characters:arr(s.characters).map(nChar).filter(c=>c.n),outline:arr(s.outline).map(o=>({label:str(o.label),text:str(o.text)})),scenes:arr(s.scenes).map(nScene),
+ending:str(s.ending),directing:arr(s.directing).map(str),review:arr(s.review).map(r=>({k:str(r.k),ok:r.ok===true||r.ok===1||r.ok==="true",note:str(r.note)})),
+suggestions:arr(s.suggestions).map(str),scope_note:str(s.scope_note),dialect_used:str(s.dialect_used),dialect_reason:str(s.dialect_reason),
+prod:arr(s.prod).map(p=>({shots:arr(p&&p.shots).map(str),cam:str(p&&p.cam),sfx:arr(p&&p.sfx).map(str),music:str(p&&p.music),set:str(p&&p.set),ward:str(p&&p.ward)}))}}
+const typeOf=id=>TYPES.find(t=>t.id===id)||TYPES[0];
+const diaOf=id=>DIALECTS.find(d=>d.id===id)||DIALECTS[5];
+
+/* حجم السيناريو حسب المدة والنوع: لا اختصار عشوائي، بل بنية مناسبة للمدة */
+function lenSpec(sec,type){
+  sec=Math.max(10,+sec||60);
+  if(type==="ad"||type==="social"){const n=Math.min(12,Math.max(3,Math.round(sec/5)));return {min:Math.max(3,n-1),max:n,words:Math.round(sec*1.4),long:false,text:`${n} لقطات تقريباً، وحوار لا يتجاوز ${Math.round(sec*1.4)} كلمة منطوقة (نحو كلمتين في الثانية)`}}
+  if(type==="series"||type==="feature"||sec>=1800){return {min:3,max:5,words:900,long:true,text:"بنية كاملة في outline، ثم ٣ إلى ٥ مشاهد مفتاحية مكتوبة كاملة (نحو ١٥٠–٢٢٠ كلمة حوار لكل مشهد)"}}
+  const t=[[60,1,2],[180,3,4],[300,4,6],[600,6,9],[900,9,12]].find(r=>sec<=r[0])||[900,9,12];
+  const w=Math.round(sec*1.5);
+  return {min:t[1],max:t[2],words:w,long:false,text:`${t[1]}–${t[2]} مشاهد، ونحو ${w} كلمة حوار إجمالاً (المشهد السينمائي ≈ دقيقة لكل صفحة)`};
+}
+function durLabel(sec){sec=+sec||0;const d=DURS.find(x=>x[0]===sec);if(d)return d[1];if(sec<60)return ar(sec)+" ثانية";const m=Math.round(sec/60);return ar(m)+(m>2&&m<11?" دقائق":" دقيقة")}
+function ar(n){return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}
+
+function briefText(b){
+  const t=typeOf(b.type),d=diaOf(b.dialect);
+  let s=`الفكرة من المستخدم:\n«${b.idea}»\n\nنوع العمل: ${t.name}\nبنية هذا النوع: ${t.spec}\nاللهجة: ${d.name} (${d.reg})\nدليل اللهجة: ${d.guide}\nالأسلوب: ${(b.styles&&b.styles.length)?b.styles.join("، "):"اختر الأنسب للفكرة"}\nالمدة المستهدفة: ${durLabel(b.dur)}\nالحجم المناسب: ${lenSpec(b.dur,b.type).text}\nالجمهور: ${b.aud||"المجتمع السعودي العام"}${b.audCustom?"\nوصف الجمهور: "+b.audCustom:""}`;
+  if(b.brand)s+=`\n\nبيانات الإعلان:\nالعلامة: ${b.brand.brand}\nالمنتج/الخدمة: ${b.brand.product}\nالميزة التنافسية: ${b.brand.edge||"-"}\nالجمهور: ${b.brand.aud||"-"}\nالرسالة: ${b.brand.msg||"-"}\nالمنصات: ${(b.brand.plat||[]).join("، ")||"-"}\nادمج المنتج داخل القصة بشكل طبيعي غير مباشر وغير مزعج.`;
+  if(b.concept)s+=`\n\nالتصور الإبداعي المختار (طوّره إلى سيناريو إنتاجي كامل):\n${b.concept}`;
+  return s;
+}
+const PREFACE=`أنت «مسرود»: غرفة كتابة سعودية محترفة تجمع كاتب سيناريو محترفاً، ومختصاً في اللهجات والثقافة السعودية، ومخرجاً إبداعياً إعلانياً.
+اكتب كل شيء بالعربية. الحوار باللهجة المطلوبة كما تُنطق فعلاً في الحياة اليومية بإيقاعها وتعابيرها، وليس فصحى مطعّمة بمفردات محلية.
+قواعد الحوار: جمل قصيرة بإيقاع الكلام الحقيقي، مقاطعات وتلميح بدل التصريح، لا تشرح الشخصية مشاعرها ولا تشرح النكتة، لكل شخصية طريقة كلام مميزة، لا تخلط اللهجات إلا بقصد (وإذا كانت شخصية من منطقة أخرى فاذكر ذلك في حقل dia لها)، ولا إنجليزية إلا الشائع فعلاً على لسان الشخصية.
+قواعد الثقافة: الثقافة السعودية جزء من منطق القصة وسلوك الشخصيات (العلاقات الأسرية، احترام الكبير، الأصدقاء والزملاء، اختلاف الأجيال، الضيافة والمناسبات، بيئة العمل، الأسواق والمقاهي والمجالس، الفروق بين المناطق)، وليست مجرد أسماء وأماكن. لا صور نمطية، ولا افتراض أن السعوديين يتكلمون بطريقة واحدة، ولا سخرية من منطقة أو فئة. المحتوى يناسب الجمهور ويحترم الذوق العام.`;
+const SCENE_FMT=`كل مشهد: {"ie":"داخلي|خارجي|داخلي/خارجي","place":"المكان","time":"الوقت","beats":[...],"vis":"توجيه بصري وإخراجي مختصر"}
+عناصر beats بالترتيب: {"k":"a","t":"وصف حركة أو مشهد"} | {"k":"d","c":"اسم الشخصية","p":"تعليمات الأداء أو فارغ","t":"الحوار باللهجة"} | {"k":"v","c":"تعليق صوتي","t":"النص"} | {"k":"s","t":"نص على الشاشة"}`;
+
+function planPrompt(b){const L=lenSpec(b.dur,b.type);return `${PREFACE}
+
+${briefText(b)}
+
+المهمة: المراحل الثلاث الأولى من محرك الكتابة — تحليل الفكرة، تطوير القصة، بناء الشخصيات — ثم خطة المشاهد.
+- حلل الفكرة: جوهرها، الصراع الدرامي، الرسالة، إمكانات تطويرها، نقاط ضعفها، وتحسيناتك الإبداعية (وطبّق التحسينات فعلاً في القصة).
+- ابنِ حبكة متماسكة: بداية جذابة، تصاعد تدريجي، لحظة مفاجأة، ذروة، ونهاية مؤثرة أو مضحكة.
+- خطة المشاهد: بين ${L.min} و${L.max} عناصر في scene_plan${L.long?"، وهي المشاهد المفتاحية التي ستُكتب كاملة، والبنية الكاملة في outline":""}.
+أجب بكائن JSON واحد فقط بهذا الشكل:
+{"title":"","logline":"الفكرة الرئيسية في جملة","genre":"التصنيف الدرامي","location":"المكان العام","synopsis":"ملخص القصة في فقرة","message":"الرسالة الرئيسية","dialect_used":"","dialect_reason":"",
+"analysis":{"core":"","conflict":"","message":"","potential":"","weaknesses":[""],"improvements":[""]},
+"characters":[{"n":"الاسم","age":"العمر التقريبي","role":"الدور","pers":"الشخصية والسلوك","speech":"طريقة الكلام","dia":"اللهجة","motive":"الدوافع","rel":"العلاقة بالآخرين"}],
+"outline":[{"label":"اسم المرحلة","text":"ما يحدث"}],
+"scene_plan":[{"ie":"داخلي","place":"","time":"","purpose":"وظيفة المشهد وما يحدث فيه","secs":30}],
+"directing":["توجيهات بصرية وإخراجية عامة"],"ending":"النهاية","scope_note":"${L.long?"اذكر بوضوح ما الذي سيُكتب كاملاً":""}"}`}
+
+function scenesPrompt(b,plan,from,to,prev){const L=lenSpec(b.dur,b.type);const share=Math.max(25,Math.round(L.words/Math.max(1,plan.scene_plan.length)));
+return `${PREFACE}
+
+${briefText(b)}
+
+خطة العمل المعتمدة (من غرفة الكتّاب):
+العنوان: ${plan.title}
+الملخص: ${plan.synopsis}
+الحبكة: ${plan.outline.map(o=>o.label+": "+o.text).join(" | ")}
+الشخصيات: ${plan.characters.map(c=>`${c.n} (${c.age}، ${c.role}؛ ${c.pers}؛ طريقة الكلام: ${c.speech}؛ اللهجة: ${c.dia})`).join(" — ")}
+خطة المشاهد:
+${plan.scene_plan.map((p,i)=>`${i+1}. ${p.ie} — ${p.place} — ${p.time}: ${p.purpose} (${p.secs||""} ث)`).join("\n")}
+${prev?`\nآخر ما كُتب في المشهد السابق للمحافظة على الترابط:\n${prev}\n`:""}
+المهمة: المرحلة الرابعة — اكتب المشاهد من ${from+1} إلى ${to} فقط، كاملة وبتنسيق احترافي، بنحو ${share} كلمة حوار لكل مشهد تقريباً، بلهجة طبيعية غير مفتعلة. ${b.type==="ad"?"كل مشهد لقطة إعلانية، واكتب التوقيت داخل place مثل «اللقطة ٢ — المطبخ (٠:٠٥–٠:١٠)».":""}
+${SCENE_FMT}
+أجب بكائن JSON واحد فقط: {"scenes":[...]}`}
+
+function screenplayText(s,meta){
+  const L=[];L.push(s.title);if(meta)L.push(meta);L.push("");
+  s.scenes.forEach((sc,i)=>{L.push(`المشهد ${ar(i+1)} — ${sc.ie} — ${sc.place} — ${sc.time}`);sc.beats.forEach(b=>{if(b.k==="d"){L.push("    "+b.c+(b.p?" ("+b.p+")":"")+":");L.push("    "+b.t)}else if(b.k==="v")L.push(`    ${b.c||"تعليق صوتي"} (صوت): ${b.t}`);else if(b.k==="s")L.push(`[نص على الشاشة: ${b.t}]`);else L.push(b.t)});if(sc.vis)L.push("> "+sc.vis);L.push("")});
+  if(s.message)L.push("الرسالة: "+s.message);return L.join("\n");
+}
+function reviewPrompt(b,s){return `${PREFACE}
+
+${briefText(b)}
+
+السيناريو:
+${screenplayText(s)}
+
+المهمة: المرحلة الخامسة — مراجعة إبداعية صارمة وصادقة. قيّم كل بند، واجعل ok=false عند وجود مشكلة حقيقية، واذكر الملاحظة بدقة (اسم المشهد أو الشخصية). ثم اقترح حتى ٤ تحسينات قابلة للتنفيذ، كل اقتراح بصيغة أمر قصير للمخرج.
+أجب بكائن JSON واحد فقط:
+{"review":[{"k":"تماسك الأحداث","ok":true,"note":""},{"k":"طبيعية الحوار","ok":true,"note":""},{"k":"ملاءمة اللهجة","ok":true,"note":""},{"k":"عدم وجود تناقضات","ok":true,"note":""},{"k":"قوة البداية والنهاية","ok":true,"note":""},{"k":"ملاءمة المدة","ok":true,"note":""},{"k":"احترام الثقافة السعودية","ok":true,"note":""}],"suggestions":[""]}`}
+
+function compactScript(s){return JSON.stringify({title:s.title,logline:s.logline,genre:s.genre,synopsis:s.synopsis,message:s.message,ending:s.ending,characters:s.characters,outline:s.outline,scenes:s.scenes.map((sc,i)=>({i,...sc}))})}
+function directorPrompt(b,s,instr,focus){return `${PREFACE}
+
+${briefText(b)}
+
+السيناريو الحالي (JSON؛ i رقم المشهد يبدأ من 0):
+${compactScript(s)}
+
+طلب المستخدم للمخرج الإبداعي: «${instr}»
+${focus!=null?`الطلب يخص المشهد رقم i=${focus} تحديداً؛ لا تغيّر غيره إلا إذا لزم للترابط.`:""}
+المهمة: نفّذ الطلب بدقة مع الحفاظ على ترابط بقية السيناريو والشخصيات واللهجة. غيّر فقط ما يلزم. إذا أضفت شخصية فأضفها في characters مع إعطائها دوراً حقيقياً في المشاهد. إذا حذفت شخصية فأزل حوارها ووزّع وظيفتها الدرامية.
+${SCENE_FMT}
+أجب بكائن JSON واحد فقط:
+{"reply":"رد قصير للمستخدم بلهجة مهنية ودودة يشرح ما غيّرته","patch":{"fields":{"title":"","logline":"","synopsis":"","message":"","ending":""},"characters":[ القائمة الكاملة فقط إذا تغيّرت ],"replace":[{"i":0,"scene":{...}}],"insert":[{"after":0,"scene":{...}}],"remove":[2],"meta":{"dur":0}}}
+احذف من patch أي مفتاح لم يتغير. أرقام i و after و remove تشير إلى ترقيم السيناريو الحالي (after=-1 للإضافة في البداية). meta.dur بالثواني فقط إذا تغيرت المدة فعلاً.`}
+
+function applyPatch(s,p){
+  s=clone(s);p=p||{};const ch=new Set();
+  const f=p.fields||{};["title","logline","genre","synopsis","message","ending","location"].forEach(k=>{if(typeof f[k]==="string"&&f[k].trim())s[k]=f[k]});
+  if(Array.isArray(p.characters)&&p.characters.length)s.characters=p.characters.map(nChar).filter(c=>c.n);
+  if(Array.isArray(p.outline)&&p.outline.length)s.outline=p.outline.map(o=>({label:str(o.label),text:str(o.text)}));
+  const rep=new Map(arr(p.replace).filter(r=>r&&r.scene).map(r=>[+r.i,nScene(r.scene)]));
+  const del=new Set(arr(p.remove).map(Number));const ins=new Map();
+  arr(p.insert).filter(r=>r&&r.scene).forEach(r=>{const k=+r.after;if(!ins.has(k))ins.set(k,[]);ins.get(k).push(nScene(r.scene))});
+  const out=[];const push=sc=>{ch.add(out.length);out.push(sc)};
+  (ins.get(-1)||[]).forEach(push);
+  s.scenes.forEach((sc,i)=>{if(!del.has(i)){if(rep.has(i))push(rep.get(i));else out.push(sc)}(ins.get(i)||[]).forEach(push)});
+  s.scenes=out;return {script:s,changed:[...ch],meta:p.meta||{}};
+}
+function adPrompt(f){return `${PREFACE}
+
+أنت الآن المدير الإبداعي لوكالة إعلانية سعودية.
+العلامة التجارية: ${f.brand}
+المنتج أو الخدمة: ${f.product}
+الميزة التنافسية: ${f.edge||"-"}
+الجمهور المستهدف: ${f.aud||"-"}
+الرسالة الإعلانية: ${f.msg||"-"}
+المنصات: ${(f.plat||[]).join("، ")||"-"}
+المدة: ${durLabel(f.dur)}
+اللهجة: ${diaOf(f.dialect).name} — ${diaOf(f.dialect).guide}
+
+المهمة: ثلاثة تصورات إبداعية مختلفة جذرياً، بالترتيب: (١) قائم على كوميديا المواقف، (٢) قائم على قصة إنسانية، (٣) قائم على فكرة غير متوقعة. المنتج يدخل القصة بطريقة طبيعية لا مباشرة ولا مزعجة. اجعل الخطّاف مناسباً لأول ثانيتين على المنصة المذكورة، وأي حوار في hook أو beats باللهجة المطلوبة.
+أجب بكائن JSON واحد فقط:
+{"concepts":[{"approach":"كوميديا المواقف","name":"اسم التصور","logline":"","hook":"الخطّاف","beats":["تسلسل الأحداث في ٤–٦ نقاط"],"integration":"كيف يدخل المنتج القصة","cta":"الجملة الختامية","why":"لماذا يناسب الجمهور والمنصة"}]}`}
+function prodPrompt(b,s){return `${PREFACE}
+
+${briefText(b)}
+
+السيناريو:
+${screenplayText(s)}
+
+المهمة: أدوات الإنتاج. لكل مشهد بالترتيب اقترح: قائمة لقطات مختصرة، حركة الكاميرا، المؤثرات الصوتية، الموسيقى المناسبة، الديكور، الملابس. كن عملياً ومناسباً لميزانية إنتاج سعودية متوسطة.
+أجب بكائن JSON واحد فقط: {"prod":[{"shots":[""],"cam":"","sfx":[""],"music":"","set":"","ward":""}]} بعدد المشاهد (${s.scenes.length}).`}
+
+const ERR={not_granted:"لم يُسمح لمسرود باستخدام Claude في هذه الصفحة؛ تحوّلنا إلى الوضع التجريبي.",sampling_disabled:"التوليد غير متاح لهذا الحساب؛ تحوّلنا إلى الوضع التجريبي.",not_declared:"التوليد غير مفعّل لهذه الصفحة.",capability_disabled:"التوليد غير متاح في هذا العرض.",capability_removed:"التوليد غير متاح في هذا العرض.",rate_limited:"وصلت حد الاستخدام مؤقتاً. جرّب بعد قليل.",session_expired:"انتهت الجلسة؛ سجّل الدخول من جديد.",refused:"تعذّر تنفيذ هذا الطلب كما هو. غيّر صياغة الفكرة وجرّب.",empty_completion:"لم يصل رد. جرّب طلباً أبسط.",invalid_json:"وصل رد غير مكتمل. أعد المحاولة، أو اطلب جزءاً أصغر.",prompt_too_large:"السيناريو أطول من أن يُرسل كاملاً. جرّب تعديل مشهد واحد.",upstream_error:"انقطع الاتصال أثناء التوليد. أعد المحاولة."};
+const FATAL=["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"];
+function errMsg(e){return ERR[e&&e.code]||ERR.upstream_error}
+
+const Engine={
+  sample:null, // تُضبط عند توفر قدرة sample
+  live(){return !!this.sample&&!S.forceDemo},
+  async json(prompt,tier,signal){
+    const r=await this.sample.json(prompt,{modelTier:tier||"default",signal,cache:false});
+    if(!r||typeof r!=="object")throw {code:"invalid_json"};return r;
+  },
+  /* توليد كامل بمراحله الخمس؛ onStage(i,state,detail) ، onScenes(partialScript) */
+  async generate(b,{onStage,onScenes,signal}){
+    if(!this.live())return Demo.generate(b,{onStage,onScenes,signal});
+    onStage(0,"on");
+    const raw=await this.json(planPrompt(b),"default",signal);
+    const plan=nScript(raw);plan.scene_plan=arr(raw.scene_plan).map(p=>({ie:str(p.ie),place:str(p.place),time:str(p.time),purpose:str(p.purpose),secs:+p.secs||0}));
+    if(!plan.scene_plan.length)plan.scene_plan=plan.outline.map(o=>({ie:"داخلي",place:o.label,time:"",purpose:o.text,secs:0}));
+    onStage(0,"ok",plan.analysis.conflict?"الصراع: "+plan.analysis.conflict:"");
+    onStage(1,"ok",`${ar(plan.outline.length)} مراحل في الحبكة — ${plan.title}`);
+    onStage(2,"ok",plan.characters.map(c=>c.n).join("، "));
+    const n=plan.scene_plan.length,step=b.dur>=600||lenSpec(b.dur,b.type).long?2:4;let scenes=[];
+    for(let i=0;i<n;i+=step){
+      const to=Math.min(n,i+step);onStage(3,"on",`المشاهد ${ar(i+1)}–${ar(to)} من ${ar(n)}`);
+      const prev=scenes.length?scenes[scenes.length-1].beats.slice(-6).map(x=>x.k==="d"?`${x.c}: ${x.t}`:x.t).join("\n"):"";
+      const r=await this.json(scenesPrompt(b,plan,i,to,prev),"default",signal);
+      scenes=scenes.concat(arr(r.scenes).map(nScene));
+      const part=clone(plan);part.scenes=scenes;onScenes&&onScenes(part);
+    }
+    plan.scenes=scenes;onStage(3,"ok",`${ar(scenes.length)} مشاهد مكتوبة`);
+    onStage(4,"on");
+    try{const rv=await this.json(reviewPrompt(b,plan),"quick",signal);plan.review=nScript(rv).review;plan.suggestions=arr(rv.suggestions).map(str).filter(Boolean)}catch(e){if(e&&e.code==="cancelled")throw e;plan.review=[]}
+    onStage(4,"ok",plan.review.length?`${ar(plan.review.filter(r=>r.ok).length)} من ${ar(plan.review.length)} بنود سليمة`:"تعذّرت المراجعة الآلية؛ يمكنك إعادتها من تبويب المراجعة");
+    delete plan.scene_plan;return plan;
+  },
+  async direct(b,s,instr,focus,signal,demoId){
+    if(!this.live())return Demo.direct(s,instr,focus,demoId);
+    const r=await this.json(directorPrompt(b,s,instr,focus),"default",signal);
+    const res=applyPatch(s,r.patch);res.any=!!(r.patch&&Object.keys(r.patch).length);res.reply=str(r.reply)||"تم التعديل.";return res;
+  },
+  async review(b,s,signal){
+    if(!this.live())return null;
+    const rv=await this.json(reviewPrompt(b,s),"quick",signal);return {review:nScript(rv).review,suggestions:arr(rv.suggestions).map(str).filter(Boolean)};
+  },
+  async ads(f,signal){
+    if(!this.live()){await wait(1400,signal);return clone(AD_DEMO)}
+    const r=await this.json(adPrompt(f),"default",signal);
+    return arr(r.concepts).slice(0,3).map(c=>({approach:str(c.approach),name:str(c.name),logline:str(c.logline),hook:str(c.hook),beats:arr(c.beats).map(str),integration:str(c.integration),cta:str(c.cta),why:str(c.why)}));
+  },
+  async prod(b,s,signal){
+    const r=await this.json(prodPrompt(b,s),"quick",signal);return nScript({prod:r.prod}).prod;
+  }
+};
+function wait(ms,signal){return new Promise((res,rej)=>{const t=setTimeout(res,ms);signal&&signal.addEventListener("abort",()=>{clearTimeout(t);rej({code:"cancelled"})},{once:true})})}
+
+/* ===== الوضع التجريبي: سيناريوهات نموذجية مكتوبة مسبقاً، بنفس واجهة المحرك ===== */
+const Demo={
+  pick(type){return {sketch:"demo-sketch",social:"demo-sketch",ad:"demo-ad",aware:"demo-ad",short:"demo-short",story:"demo-short",feature:"demo-short",series:"demo-series"}[type]||"demo-sketch"},
+  script(id){const d=DEMOS.find(x=>x.id===id);return nScript(d.s)},
+  async generate(b,{onStage,onScenes,signal}){
+    const id=this.pick(b.type),s=this.script(id);
+    const steps=[["on",""],["ok","الصراع: "+s.analysis.conflict]];
+    onStage(0,"on");await wait(900,signal);onStage(0,"ok",steps[1][1]);
+    onStage(1,"on");await wait(700,signal);onStage(1,"ok",`${ar(s.outline.length)} مراحل في الحبكة — ${s.title}`);
+    onStage(2,"on");await wait(600,signal);onStage(2,"ok",s.characters.map(c=>c.n).join("، "));
+    const part=clone(s);part.scenes=[];
+    for(let i=0;i<s.scenes.length;i++){onStage(3,"on",`المشهد ${ar(i+1)} من ${ar(s.scenes.length)}`);await wait(450,signal);part.scenes.push(s.scenes[i]);onScenes&&onScenes(clone(part))}
+    onStage(3,"ok",`${ar(s.scenes.length)} مشاهد`);onStage(4,"on");await wait(600,signal);onStage(4,"ok","المراجعة النموذجية جاهزة");
+    s._demoId=id;s.dialect_used=s.dialect_used||diaOf(DEMOS.find(x=>x.id===id).dialect).name;return s;
+  },
+  async direct(s,instr,focus,demoId){
+    await wait(900);const d=DEMOS.find(x=>x.id===demoId);const v=d&&d.variants||{};
+    const wantsEnd=/نهاي|ختام|قفل|مفاج/.test(instr),wantsFun=/ضحك|كوميد|مضحك|اضحك|طرافة/.test(instr);
+    let key=null;
+    if(focus!=null){key=Object.keys(v).find(k=>v[k].i===focus)||null}
+    else if(wantsFun&&v.funny)key="funny";
+    else if(wantsEnd)key=v.ending?"ending":(v.funny?"funny":null);
+    if(key&&s.scenes.length>v[key].i){const sc=nScene(v[key].scene);const out=clone(s);out.scenes[v[key].i]=sc;return {script:out,changed:[v[key].i],meta:{},any:true,reply:`${v[key].why}. (تعديل نموذجي من الوضع التجريبي)`}}
+    return {script:s,changed:[],meta:{},any:false,reply:"في الوضع التجريبي لا يُنفَّذ هذا التعديل فعلياً. في التوليد الحي سيعيد المخرج كتابة الجزء المطلوب مع الحفاظ على ترابط بقية السيناريو. جرّب هنا: «خل النهاية أكثر إضحاكاً» أو «غيّر النهاية»، أو عدّل النص مباشرة بالضغط عليه."};
+  }
+};
+
+/* ===== أدوات الإنتاج المحلية: تقسيم، مواقع، ممثلون، مدد، وجدول تصوير مبدئي ===== */
+function sceneSecs(sc){let w=0,a=0;sc.beats.forEach(b=>{const n=b.t.split(/\s+/).filter(Boolean).length;if(b.k==="d"||b.k==="v")w+=n;else a+=n});return Math.round(w/1.9+a/4.5+sc.beats.length)}
+function fmtSecs(s){s=Math.max(0,Math.round(s));const m=Math.floor(s/60),x=s%60;return ar(m)+":"+ar(String(x).padStart(2,"0"))}
+function sceneCast(sc){const set=new Set();sc.beats.forEach(b=>{if(b.k==="d"&&b.c&&!/تعليق|صوت|الثلاثة|الجميع|الكل/.test(b.c))set.add(b.c.trim())});return [...set]}
+const SFX_KEYS=[["طبول","طبول"],["عرضة","إيقاع العرضة"],["ريح","ريح"],["نار","طقطقة نار"],["جرس","جرس الباب"],["باب","فتح باب"],["جوال","رنين أو إشعار جوال"],["إشعار","إشعار جوال"],["مطر","مطر"],["سيارة","محرك سيارة"],["زحمة","أبواق زحمة"],["جمل","حركة جمل"],["دلة","صب القهوة"],["فنجال","ارتطام فنجال"],["قهوة","صب القهوة"],["مكيف","هدير مكيف"],["أذان","أذان من بعيد"],["سوق","ضجيج سوق"],["بحر","موج"],["كورنيش","موج ونسيم"],["أطفال","أصوات أطفال"],["مطبخ","أواني مطبخ"]];
+function localProd(sc,styles){
+  const txt=sc.beats.map(b=>b.t).join(" ")+" "+sc.place;
+  const sfx=[...new Set(SFX_KEYS.filter(k=>txt.includes(k[0])).map(k=>k[1]))].slice(0,4);
+  const d=sc.beats.filter(b=>b.k==="d"),cast=sceneCast(sc);
+  const shots=["لقطة تأسيسية واسعة للمكان"];if(cast.length>1)shots.push("لقطات متوسطة متبادلة للحوار");if(cast.length===1)shots.push("لقطة متوسطة للشخصية");if(d.length)shots.push(`لقطة قريبة على جملة: «${d[d.length-1].t.slice(0,40)}${d[d.length-1].t.length>40?"…":""}»`);if(sc.beats.some(b=>b.k==="s"))shots.push("إدخال نص على الشاشة");
+  const st=(styles||[]).join(" ");
+  const cam=/تشويق|إثارة|غموض/.test(st)?"كاميرا محمولة قريبة، زوايا منخفضة":/كوميديا/.test(st)?"كاميرا ثابتة وتأطير واضح يخدم توقيت النكتة":/إعلان/.test(st)?"حركة سلسة (جيمبال) وقطع سريع":"حركة بطيئة هادئة، لقطات طويلة";
+  const music=/كوميديا/.test(st)?"إيقاع خفيف أو صمت يخدم التوقيت":/تشويق|إثارة|غموض/.test(st)?"نبض منخفض متصاعد":/رومانسي|عاطفي|دراما/.test(st)?"عود أو بيانو هادئ":"موسيقى بيئية خفيفة";
+  return {shots,cam,sfx,music,set:sc.place,ward:"حسب الشخصيات والمناسبة"};
+}
+function schedule(scenes){
+  const groups=new Map();scenes.forEach((sc,i)=>{const loc=(sc.place||"").replace(/^(الحلقة|اللقطة)\s*[\d٠-٩]+\s*—\s*/,"").split("(")[0].trim()||"—";const k=loc+"|"+sc.ie;if(!groups.has(k))groups.set(k,{loc,ie:sc.ie,idx:[],secs:0,cast:new Set(),times:new Set()});const g=groups.get(k);g.idx.push(i);g.secs+=sceneSecs(sc);sceneCast(sc).forEach(c=>g.cast.add(c));g.times.add(sc.time)});
+  const days=[];let cur=null;const cap=480; // نحو ٨ دقائق نهائية في اليوم
+  [...groups.values()].sort((a,b)=>a.ie.localeCompare(b.ie)).forEach(g=>{if(!cur||cur.secs+g.secs>cap){cur={groups:[],secs:0};days.push(cur)}cur.groups.push(g);cur.secs+=g.secs});
+  return days;
+}
+
+/* ===== واجهة مسرود ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||""}</svg>`;
+const trim=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n)+"…":t};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const li=a=>(a||[]).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>—</li>";
+const DEF_DUR={sketch:180,ad:30,short:300,feature:3600,series:1800,social:60,story:300,aware:60};
+const newW=()=>({idea:"",type:"",dialect:"auto",styles:[],dur:60,custom:"",unit:"60",aud:"المجتمع السعودي العام",audCustom:"",durTouched:false});
+const S={view:"home",forceDemo:false,liveReady:null,projects:[],cur:null,tab:"script",step:0,w:newW(),hist:[],focus:null,busy:false,ctl:null,dl:null,gen:null,flash:[],adf:{plat:["Instagram","TikTok"],dur:30},ads:{busy:false,concepts:null,err:"",f:null,demo:false}};
+function fmtDate(t){try{return new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(t))}catch(e){return new Date(t).toLocaleString("ar")}}
+const libs={};
+function loadScript(src){return libs[src]||(libs[src]=new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>{delete libs[src];rej(new Error("load"))};document.head.appendChild(s)}))}
+const JSPDF="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",MAMMOTH="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js",DOCX="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js";
+
+/* ---------- الحفظ: حساب المستخدم (db) إن توفر، وإلا هذا المتصفح ---------- */
+const LS="masrood.projects.v1";
+const Store={mode:"local",db:null,uid:null,q:{},
+  load(){try{const r=localStorage.getItem(LS);S.projects=r?JSON.parse(r):[]}catch(e){this.mode="mem";S.projects=[]}},
+  local(){if(this.mode==="mem")return;try{localStorage.setItem(LS,JSON.stringify(S.projects))}catch(e){}},
+  async connect(db,user){try{
+    const id=await user.id();if(!id)return;this.db=db;this.uid=id;
+    const snap=await Promise.race([db.collection("data/users/"+id).get(),wait(10000).then(()=>null)]);if(!snap)return;
+    const by=new Map();snap.docs.forEach(d=>{const x=d.data();if(x&&x.kind==="project"&&x.json){try{const p=JSON.parse(x.json);by.set(p.id,p)}catch(e){}}});
+    const localOnly=[];S.projects.forEach(p=>{const r=by.get(p.id);if(!r)localOnly.push(p);if(!r||p.updated>r.updated)by.set(p.id,p)});
+    S.projects=[...by.values()];this.mode="db";localOnly.forEach(p=>this.push(p));this.local();
+    if(S.cur&&!S.cur.sample){const n=S.projects.find(p=>p.id===S.cur.id);if(n)S.cur=n}
+    if(S.view==="gallery")renderGallery();
+  }catch(e){}},
+  push(p){if(this.mode!=="db")return;const ref=this.db.collection("data/users/"+this.uid).doc(p.id);const body={kind:"project",updated:p.updated,json:JSON.stringify(p)};
+    this.q[p.id]=(this.q[p.id]||Promise.resolve()).then(()=>ref.set(body)).catch(e=>{if(e&&e.code==="quota_exceeded")toast("مساحة الحفظ ممتلئة؛ احذف مشاريع قديمة.");else if(e&&(e.code==="invalid_argument"||e.code==="revoked")){this.mode="local";updStoreNote()}})},
+  remove(id){if(this.mode!=="db")return;const ref=this.db.collection("data/users/"+this.uid).doc(id);this.q[id]=(this.q[id]||Promise.resolve()).then(()=>ref.delete()).catch(()=>{})}
+};
+const saveT={};
+function save(p,now){if(!p||p.sample)return;p.updated=Date.now();if(p.chat&&p.chat.length>40)p.chat=p.chat.slice(-40);
+  const i=S.projects.findIndex(x=>x.id===p.id);if(i<0)S.projects.unshift(p);else S.projects[i]=p;
+  clearTimeout(saveT[p.id]);const go=()=>{Store.local();Store.push(p)};if(now)go();else saveT[p.id]=setTimeout(go,900)}
+function updStoreNote(){$("#storeNote").textContent=Store.mode==="db"?"مشاريعك محفوظة تلقائياً في حسابك، وتظهر لك وحدك على أي جهاز.":Store.mode==="local"?"مشاريعك محفوظة تلقائياً في هذا المتصفح.":"الحفظ غير متاح في هذا العرض؛ صدّر أعمالك قبل الإغلاق."}
+
+/* ---------- عناصر عامة ---------- */
+function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+function dlg({title,body,actions=[],onOpen,cancel="إلغاء"}){
+  const root=$("#dlgRoot");
+  root.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="card"><h3>${esc(title)}</h3><div>${body}</div><div class="row" style="justify-content:flex-end;margin-top:18px">${actions.map((a,i)=>`<button type="button" class="btn ${a.cls||""}" data-dlg="${i}">${esc(a.label)}</button>`).join("")}${cancel?`<button type="button" class="btn ghost" data-dlg="x">${esc(cancel)}</button>`:""}</div></div></div>`;
+  const close=()=>{root.innerHTML="";document.removeEventListener("keydown",onKey)};
+  const onKey=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",onKey);
+  root.querySelector(".dlg").addEventListener("click",e=>{if(e.target.classList.contains("dlg"))return close();const b=e.target.closest("[data-dlg]");if(!b)return;if(b.dataset.dlg==="x")return close();const a=actions[+b.dataset.dlg];if(a&&a.fn&&a.fn(root)===false)return;close()});
+  if(onOpen)onOpen(root);const f=root.querySelector("input,textarea,.card button");if(f)f.focus();return close;
+}
+function chipsSingle(root,sel,cb){root.querySelectorAll(sel).forEach(b=>b.addEventListener("click",()=>{root.querySelectorAll(sel).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");cb&&cb(b)}))}
+function dialectName(p){const s=p.script||{};if(s.dialect_used)return s.dialect_used;return p.dialect==="auto"?"يختارها مسرود":diaOf(p.dialect).name}
+function briefOf(p){return {idea:p.idea,type:p.type,dialect:p.dialect,styles:p.styles||[],dur:p.dur,aud:p.aud,audCustom:p.audCustom||"",brand:p.brand||null,concept:p.concept||null}}
+
+/* ---------- وضع التوليد ---------- */
+function updMode(){const b=$("#modeBtn"),t=$("#modeTxt");const live=Engine.live();b.classList.toggle("live",live);t.textContent=S.liveReady===null?"جارٍ التحقق…":live?"توليد حي":"وضع تجريبي"}
+function modeDlg(){
+  const can=!!Engine.sample;
+  dlg({title:"وضع التوليد",body:can?`<p>«التوليد الحي» يكتب سيناريو حقيقياً من فكرتك عبر Claude، ويُطلب إذنك عند أول استخدام، ويُحتسب من استخدامك.</p><p class="mute" style="margin-top:10px">«الوضع التجريبي» يعرض سيناريوهات نموذجية مكتوبة مسبقاً، ويتيح تجربة كل الخطوات بلا توليد فعلي، ويُعلَّم كل ما ينتجه بشارة «تجريبي».</p>`:`<p>التوليد الحي غير متاح في هذا العرض؛ يعمل عند فتح الصفحة داخل Claude والسماح لها باستخدامه.</p><p class="mute" style="margin-top:10px">الصفحة الآن في الوضع التجريبي: سيناريوهات نموذجية مكتوبة مسبقاً تتيح تجربة كل الخطوات، وكل ما ينتجه معلَّم بشارة «تجريبي».</p>`,
+    actions:can?[{label:"التوليد الحي",cls:S.forceDemo?"ghost":"",fn:()=>{S.forceDemo=false;updMode();toast("التوليد الحي مفعّل")}},{label:"الوضع التجريبي",cls:S.forceDemo?"":"ghost",fn:()=>{S.forceDemo=true;updMode();toast("الوضع التجريبي مفعّل")}}]:[],cancel:can?"إغلاق":"حسناً"});
+}
+function goDemo(){S.forceDemo=true;updMode()}
+
+/* ---------- التنقل ---------- */
+const VIEWS=["home","studio","room","gallery","ads"];
+function route(){let v=(location.hash||"#home").slice(1);if(!VIEWS.includes(v))v="home";const changed=v!==S.view;S.view=v;
+  VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
+  $$("[data-v]").forEach(a=>{if(a.dataset.v===v||(v==="room"&&a.dataset.v==="gallery"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  ({home:renderHome,studio:renderStudio,room:renderRoom,gallery:renderGallery,ads:renderAds})[v]();
+  $("#aside").classList.remove("open");if(changed)window.scrollTo(0,0)}
+function go(v){if(location.hash==="#"+v)route();else location.hash=v}
+
+/* ---------- الرئيسية ---------- */
+const TY=[{i:"موظف يحاول يقنع مديره أنه يشتغل عن بعد، وكل مرة يطلع من مكان…",tag:"سكيتش · نجدية",l:"فهد: والله من الساعة سبع وأنا قاعد عليه، ما رفعت راسي."},{i:"جدّ ما ياكل إلا من فرن الحارة، والطابور لين آخر الشارع",tag:"إعلان · حجازية",l:"الجد صالح: إيوه! هادا هوا. ريحة فرن سعيد."},{i:"حفيدة تبي وصفة قهوة جدها لمقهاها المختص",tag:"فيلم قصير · بيضاء ونجدية",l:"أبو ناصر: القهوة ما تنباع. القهوة تنصب."}];
+function startTyper(){const ti=$("#tyIdea"),tl=$("#tyLine"),tg=$("#tyTag");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let k=0;
+  const typeTo=async(el,txt)=>{if(rm){el.textContent=txt;return}for(let j=1;j<=txt.length;j+=2){el.innerHTML=esc(txt.slice(0,j))+'<span class="cursor"></span>';await wait(45)}el.innerHTML=esc(txt)+'<span class="cursor"></span>'};
+  (async()=>{for(;;){if(S.view!=="home"){await wait(800);continue}const e=TY[k%TY.length];tg.textContent=e.tag;tl.innerHTML="";ti.textContent="";await typeTo(ti,e.i);ti.textContent=e.i;await wait(450);await typeTo(tl,e.l);await wait(rm?7000:3400);k++}})();
+}
+function sampleCard(d,inGallery){const s=d.s;const line=s.scenes[0].beats.find(b=>b[0]==="d");
+  return `<div class="card ex" ${inGallery?"":`role="button" tabindex="0" data-sample="${d.id}"`}>
+  <div class="row" style="gap:6px"><span class="badge">${esc(typeOf(d.type).name)}</span><span class="badge">${esc(diaOf(d.dialect).name)}</span><span class="badge">${esc(durLabel(d.dur))}</span></div>
+  <h3>${esc(s.title)}</h3><p class="mute small">${esc(s.logline)}</p>
+  ${line?`<div class="q"><b>${esc(line[1])}</b>${esc(line[3])}</div>`:""}
+  ${inGallery?`<div class="row"><button type="button" class="btn sm" data-open-sample="${d.id}">افتح</button><button type="button" class="btn ghost sm" data-copy-sample="${d.id}">انسخ إلى أعمالي</button></div>`:`<span class="small" style="color:var(--sand2)">افتحه في غرفة التطوير ←</span>`}</div>`}
+function renderHome(){$("#diaStrip").innerHTML=DIALECTS.filter(d=>d.q).map(d=>`<div><b>${esc(d.name)}</b><q>${esc(d.q)}</q></div>`).join("");$("#exGrid").innerHTML=DEMOS.map(d=>sampleCard(d,false)).join("")}
+function projFromDemo(d,sample){const now=Date.now();return {id:sample?"s-"+d.id:uid(),name:d.name,type:d.type,dialect:d.dialect,styles:d.styles.slice(),dur:d.dur,aud:d.aud,audCustom:"",idea:d.idea,brand:d.brand||null,concept:null,demo:true,demoId:d.id,sample:!!sample,created:now,updated:now,script:nScript(d.s),chat:[]}}
+function openSample(id){const d=DEMOS.find(x=>x.id===id);if(!d)return;S.cur=projFromDemo(d,true);S.hist=[];S.tab="script";S.focus=null;go("room")}
+function copySample(id){const d=DEMOS.find(x=>x.id===id);const p=projFromDemo(d,false);save(p,true);toast("نُسخ إلى أعمالك");if(S.view==="gallery")renderGallery()}
+function materialize(){const p=S.cur;if(p&&p.sample){p.sample=false;p.id=uid();p.created=Date.now();save(p,true);toast("حُفظت نسخة من النموذج في أعمالك");renderRoomHead()}}
+
+/* ---------- الاستوديو ---------- */
+const STEPS=["الفكرة","النوع","اللهجة","الأسلوب","المدة","الجمهور","المراجعة"];
+const effDur=w=>w.dur||Math.max(10,Math.round((+w.custom||0)*(+w.unit||60)))||60;
+const stepOk=i=>i===0?S.w.idea.trim().length>=8:i===1?!!S.w.type:true;
+function guessType(t){return /إعلان|علامة|منتج|حملة/.test(t)?"ad":/مسلسل|حلقات|موسم/.test(t)?"series":/فيلم طويل/.test(t)?"feature":/فيلم/.test(t)?"short":/توعي|توعية/.test(t)?"aware":/تيك|سناب|ريلز|إنستغرام|انستقرام|يوتيوب|منصات/.test(t)?"social":"sketch"}
+function stepHTML(i){const w=S.w;
+  if(i===0)return `<h2 class="stepq">وش الفكرة اللي في بالك؟</h2><p class="mute" style="margin-bottom:14px">فكرة مختصرة، قصة مفصلة، وصف موقف، أو نص أولي تبي تطوره.</p>
+  <textarea id="wIdea" rows="7" placeholder="مثلاً: موظف سعودي يحاول يقنع مديره أنه يشتغل عن بعد، لكن كل مرة يكتشف المدير أنه في مكان مختلف…" aria-label="الفكرة">${esc(w.idea)}</textarea>
+  <div class="drop"><label class="btn ghost sm" for="wFile">رفع ملف</label><input type="file" id="wFile" accept=".txt,.md,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><span class="mute small">نص (.txt أو .md) أو مستند Word (.docx)</span><span id="fileMsg" class="small"></span></div>
+  <p class="mute small" style="margin:18px 0 8px">أو ابدأ من فكرة جاهزة:</p><div class="row">${IDEAS.map((x,k)=>`<button type="button" class="chip" data-idea="${k}">${esc(trim(x,44))}</button>`).join("")}</div>
+  <div class="note row" style="margin-top:20px;justify-content:space-between"><span><b>مستعجل؟</b> اكتب الفكرة، ومسرود يختار النوع والمدة واللهجة، وتراجعها قبل التوليد.</span><button type="button" class="btn green sm" id="quickGo">اترك الباقي لمسرود</button></div>`;
+  if(i===1)return `<h2 class="stepq">اختر نوع العمل</h2><p class="mute" style="margin-bottom:16px">لكل نوع بنية سيناريو خاصة به.</p><div class="opts">${TYPES.map(t=>`<button type="button" class="opt" data-type="${t.id}" aria-pressed="${w.type===t.id}">${svg(t.id)}<b>${esc(t.name)}</b><small>${esc(t.hint)}</small></button>`).join("")}</div>`;
+  if(i===2)return `<h2 class="stepq">اختر اللهجة السعودية</h2><p class="mute" style="margin-bottom:16px">حوار بإيقاع المنطقة وتعابيرها، لا فصحى مرشوشة بمفردات.</p><div class="opts">${DIALECTS.map(d=>d.id==="auto"?`<button type="button" class="opt wide" data-dia="auto" aria-pressed="${w.dialect==="auto"}">${svg("auto")}<span><b>${esc(d.name)}</b><br><small>يختار حسب مكان القصة وشخصياتها وجمهورها، ويوضح سبب اختياره.</small></span></button>`:`<button type="button" class="opt" data-dia="${d.id}" aria-pressed="${w.dialect===d.id}"><b>${esc(d.name)}</b><q>«${esc(d.q)}»</q><small>${esc(d.reg)}</small></button>`).join("")}</div>`;
+  if(i===3)return `<h2 class="stepq">حدد الأسلوب الإبداعي</h2><p class="mute" style="margin-bottom:16px">اختر حتى ثلاثة أساليب، أو اتركها فارغة ليختار مسرود.</p><div class="row">${STYLES.map(s=>`<button type="button" class="chip" data-style="${esc(s)}" aria-pressed="${w.styles.includes(s)}">${esc(s)}</button>`).join("")}</div><p class="mute small" style="margin-top:14px" id="styleNote">${w.styles.length?"المختار: "+esc(w.styles.join("، ")):"لم تختر أسلوباً بعد."}</p>`;
+  if(i===4){const L=lenSpec(effDur(w),w.type||"sketch");return `<h2 class="stepq">حدد المدة</h2><p class="mute" style="margin-bottom:16px">حجم السيناريو يُبنى على المدة من البداية، لا يُختصر عشوائياً.</p><div class="row">${DURS.map(d=>`<button type="button" class="chip" data-dur="${d[0]}" aria-pressed="${w.dur===d[0]}">${d[1]}</button>`).join("")}</div>
+    <div class="row" id="customDur" style="margin-top:14px" ${w.dur?"hidden":""}><input type="number" id="wCustom" min="5" max="7200" value="${esc(w.custom)}" placeholder="المدة" style="max-width:140px" aria-label="المدة المخصصة"><select id="wUnit" style="max-width:140px" aria-label="الوحدة"><option value="1" ${w.unit==="1"?"selected":""}>ثانية</option><option value="60" ${w.unit!=="1"?"selected":""}>دقيقة</option></select></div>
+    <div class="note" style="margin-top:18px"><b>الحجم المتوقع لـ${esc(typeOf(w.type||"sketch").name)} مدته ${esc(durLabel(effDur(w)))}:</b> <span id="lenTxt">${esc(L.text)}</span></div>`}
+  if(i===5)return `<h2 class="stepq">من الجمهور المستهدف؟</h2><p class="mute" style="margin-bottom:16px">الجمهور يحدد النبرة والمفردات وحدود الكوميديا.</p><div class="row">${AUDS.map(a=>`<button type="button" class="chip" data-aud="${esc(a)}" aria-pressed="${w.aud===a}">${esc(a)}</button>`).join("")}</div><div class="field" style="margin-top:18px"><label class="f" for="wAudC">أو صف جمهورك بنفسك</label><textarea id="wAudC" rows="3" placeholder="مثلاً: موظفو القطاع الخاص في الرياض بين ٢٥ و٣٥ سنة، يتابعون سناب">${esc(w.audCustom)}</textarea></div>`;
+  const live=Engine.live();
+  return `<h2 class="stepq">جاهز؟ راجع اختياراتك</h2><blockquote class="card" style="margin:14px 0;font-family:var(--naskh);font-size:18px">${esc(w.idea)}</blockquote>
+  <div class="summary">${[["النوع",typeOf(w.type).name,1],["اللهجة",diaOf(w.dialect).name,2],["الأسلوب",w.styles.join("، ")||"يختاره مسرود",3],["المدة",durLabel(effDur(w)),4],["الجمهور",w.aud+(w.audCustom?" — "+trim(w.audCustom,40):""),5]].map(x=>`<div role="button" tabindex="0" data-step="${x[2]}" style="cursor:pointer"><b>${x[0]}</b>${esc(x[1])}</div>`).join("")}</div>
+  <div class="note">${live?"سيكتب مسرود سيناريو حقيقياً من فكرتك على خمس مراحل: تحليل، تطوير، شخصيات، كتابة، مراجعة.":"الصفحة في <b>الوضع التجريبي</b>: ستمر بكل مراحل التوليد، لكن الناتج سيناريو نموذجي مكتوب مسبقاً بنفس بنية النوع، وليس توليداً من فكرتك."}</div>`;
+}
+function renderStudio(){
+  $("#wizard").hidden=!!S.gen;$("#genView").hidden=!S.gen;if(S.gen){renderGen();return}
+  $("#rail").innerHTML=STEPS.map((n,i)=>{const done=i<S.step&&stepOk(i);return `<button type="button" role="tab" data-step="${i}" ${i===S.step?'aria-current="step"':""} class="${done?"done":""}"><span>${done?"✓":ar(i+1)}</span>${n}</button>`}).join("");
+  $("#stepBody").innerHTML=stepHTML(S.step);
+  $("#prevBtn").style.visibility=S.step?"visible":"hidden";
+  $("#nextBtn").textContent=S.step===6?"ولّد السيناريو":"التالي";
+  $("#stepHint").textContent=`${ar(S.step+1)} من ${ar(STEPS.length)}`;
+  const cur=$("#rail [aria-current]");if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});
+  bindStep();
+}
+function bindStep(){const w=S.w,b=$("#stepBody");
+  const idea=$("#wIdea");if(idea){idea.addEventListener("input",()=>{w.idea=idea.value});
+    $("#wFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const m=$("#fileMsg");m.textContent="جارٍ القراءة…";
+      try{let t="";if(/\.docx$/i.test(f.name)){await loadScript(MAMMOTH);t=(await window.mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}else t=await f.text();
+        t=t.trim();if(!t)throw 0;w.idea=(w.idea.trim()?w.idea.trim()+"\n\n":"")+t.slice(0,12000);idea.value=w.idea;m.textContent="أُضيف نص الملف «"+f.name+"».";m.style.color="var(--sand2)"}
+      catch(err){m.textContent="تعذّرت قراءة الملف. جرّب ملف .txt أو .docx.";m.style.color="var(--warn)"}e.target.value=""});
+    $("#quickGo").addEventListener("click",()=>{w.idea=idea.value;if(!stepOk(0)){toast("اكتب الفكرة أولاً (جملة واحدة على الأقل)");idea.focus();return}
+      if(!w.type)w.type=guessType(w.idea);if(!w.durTouched)w.dur=DEF_DUR[w.type];S.step=6;renderStudio()});}
+  b.querySelectorAll("[data-idea]").forEach(x=>x.addEventListener("click",()=>{w.idea=IDEAS[+x.dataset.idea];$("#wIdea").value=w.idea}));
+  b.querySelectorAll("[data-type]").forEach(x=>x.addEventListener("click",()=>{w.type=x.dataset.type;if(!w.durTouched)w.dur=DEF_DUR[w.type];b.querySelectorAll("[data-type]").forEach(y=>y.setAttribute("aria-pressed",y===x));setTimeout(()=>next(),180)}));
+  b.querySelectorAll("[data-dia]").forEach(x=>x.addEventListener("click",()=>{w.dialect=x.dataset.dia;b.querySelectorAll("[data-dia]").forEach(y=>y.setAttribute("aria-pressed",y===x))}));
+  b.querySelectorAll("[data-style]").forEach(x=>x.addEventListener("click",()=>{const s=x.dataset.style,i=w.styles.indexOf(s);if(i>=0)w.styles.splice(i,1);else{if(w.styles.length>=3){toast("حتى ثلاثة أساليب");return}w.styles.push(s)}x.setAttribute("aria-pressed",w.styles.includes(s));$("#styleNote").textContent=w.styles.length?"المختار: "+w.styles.join("، "):"لم تختر أسلوباً بعد."}));
+  b.querySelectorAll("[data-dur]").forEach(x=>x.addEventListener("click",()=>{w.dur=+x.dataset.dur;w.durTouched=true;renderStudio();if(!w.dur)setTimeout(()=>{const c=$("#wCustom");c&&c.focus()},50)}));
+  const c=$("#wCustom");if(c){const upd=()=>{w.custom=c.value;w.unit=$("#wUnit").value;$("#lenTxt").textContent=lenSpec(effDur(w),w.type||"sketch").text};c.addEventListener("input",upd);$("#wUnit").addEventListener("change",upd)}
+  b.querySelectorAll("[data-aud]").forEach(x=>x.addEventListener("click",()=>{w.aud=x.dataset.aud;b.querySelectorAll("[data-aud]").forEach(y=>y.setAttribute("aria-pressed",y===x))}));
+  const ac=$("#wAudC");if(ac)ac.addEventListener("input",()=>{w.audCustom=ac.value});
+}
+function next(){const w=S.w;
+  if(S.step===0&&!stepOk(0)){toast("اكتب الفكرة أولاً (جملة واحدة على الأقل)");$("#wIdea").focus();return}
+  if(S.step===1&&!stepOk(1)){toast("اختر نوع العمل");return}
+  if(S.step===6){if(!stepOk(0)){S.step=0;renderStudio();return}if(!stepOk(1)){S.step=1;renderStudio();return}
+    startGen({idea:w.idea.trim(),type:w.type,dialect:w.dialect,styles:w.styles.slice(),dur:effDur(w),aud:w.aud,audCustom:w.audCustom.trim()});return}
+  S.step++;renderStudio();$("#v-studio").scrollIntoView({block:"start"})}
+
+/* ---------- التوليد ---------- */
+const STAGES=[["تحليل الفكرة","الجوهر، الصراع، الرسالة، نقاط الضعف والتحسينات"],["تطوير القصة","حبكة متماسكة، بداية جذابة، مفاجأة، ذروة ونهاية"],["بناء الشخصيات","الاسم والعمر والدوافع وطريقة الكلام واللهجة"],["كتابة السيناريو","مشاهد بتنسيق احترافي وحوار باللهجة"],["المراجعة الإبداعية","التماسك، الطبيعية، اللهجة، المدة، الثقافة"]];
+function renderGen(){const g=S.gen;if(!g)return;
+  $("#genTitle").textContent=g.err?"توقف التوليد":"مسرود يكتب الآن…";
+  $("#genSub").textContent=`${typeOf(g.b.type).name} · ${diaOf(g.b.dialect).name} · ${durLabel(g.b.dur)}${g.live?"":" · وضع تجريبي"}`;
+  $("#pipe").innerHTML=STAGES.map((s,i)=>{const st=g.st[i]||{};return `<li class="${st.state||""}"><i>${st.state==="ok"?"✓":ar(i+1)}</i><span><b>${s[0]}</b><small>${esc(st.detail||s[1])}</small></span></li>`}).join("");
+  const e=$("#genErr");e.hidden=!g.err;if(g.err)e.innerHTML=`<p>${esc(g.err)}</p><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="gen-retry">أعد المحاولة</button>${g.live?'<button type="button" class="btn ghost sm" data-act="gen-demo">جرّب الوضع التجريبي</button>':""}<button type="button" class="btn ghost sm" data-act="gen-back">رجوع للتعديل</button></div>`;
+  $("#stopBtn").hidden=!!g.err;
+  let pv=$("#genPrev");if(!pv){pv=document.createElement("div");pv.id="genPrev";pv.style.cssText="max-width:760px;margin:22px auto 0";$("#genView").appendChild(pv)}
+  pv.innerHTML=g.part&&g.part.scenes.length?`<p class="mute small" style="margin-bottom:8px">معاينة أثناء الكتابة</p><article class="paper">${g.part.scenes.map((sc,i)=>sceneHTML(sc,i,false,true)).join("")}</article>`:"";
+}
+async function startGen(b){
+  const live=Engine.live();S.gen={b,st:[],live,part:null,err:""};if(S.view!=="studio")go("studio");else renderStudio();window.scrollTo(0,0);
+  const ctl=new AbortController();S.ctl=ctl;
+  try{
+    const s=await Engine.generate(b,{signal:ctl.signal,onStage:(i,state,detail)=>{if(S.gen&&S.ctl===ctl){S.gen.st[i]={state,detail};if(S.view==="studio")renderGen()}},onScenes:part=>{if(S.gen&&S.ctl===ctl){S.gen.part=part;if(S.view==="studio")renderGen()}}});
+    const now=Date.now(),demoId=s._demoId||null;delete s._demoId;
+    const p={id:uid(),name:s.title||"مشروع جديد",type:b.type,dialect:b.dialect,styles:b.styles||[],dur:b.dur,aud:b.aud,audCustom:b.audCustom||"",idea:b.idea,brand:b.brand||null,concept:b.concept||null,demo:!live,demoId,sample:false,created:now,updated:now,script:s,
+      chat:[{r:"a",t:live?"السيناريو جاهز. اطلب مني أي تعديل: لهجة، كوميديا، نهاية، مشهد بعينه… وسأحافظ على ترابط القصة.":"هذا سيناريو نموذجي من الوضع التجريبي. جرّب «خل النهاية أكثر إضحاكاً» أو «غيّر النهاية» لترى كيف يعمل التعديل، أو عدّل النص مباشرة بالضغط عليه."}]};
+    save(p,true);S.cur=p;S.hist=[];S.tab="script";S.focus=null;S.gen=null;S.step=6;go("room");
+  }catch(e){if(S.ctl!==ctl)return;if(e&&e.code==="cancelled"){S.gen=null;if(S.view==="studio")renderStudio();return}
+    if(FATAL.includes(e&&e.code))goDemo();S.gen.err=errMsg(e);if(S.view==="studio")renderGen()}
+}
+
+/* ---------- غرفة التطوير ---------- */
+const TABS=[["script","السيناريو"],["story","التحليل والقصة"],["chars","الشخصيات"],["prod","أدوات الإنتاج"],["review","المراجعة"]];
+const TOOLS=[["dialect","تغيير اللهجة"],["funny","زيادة الكوميديا"],["tense","زيادة التشويق"],["dialog","تحسين الحوار"],["addc","إضافة شخصية"],["delc","حذف شخصية"],["ending","تغيير النهاية"],["short","اختصار السيناريو"],["expand","توسيع الأحداث"],["toad","تحويل إلى إعلان"],["toshort","تحويل إلى فيلم قصير"],["undo","تراجع"],["export","تصدير"]];
+const INSTR={funny:"زد الكوميديا: مفارقات مواقف أذكى، توقيت أدق، ردود أسرع، وقفلة أقوى. بدون تهريج ولا إطالة.",
+tense:"زد التشويق والتوتر: معلومة تُخفى ثم تُكشف، نهايات مشاهد تشدّ لما بعدها، وإيقاع أضيق، مع الحفاظ على نوع العمل وأسلوبه.",
+dialog:"حسّن الحوار: أقصر وأطبع وأقرب للكلام الحقيقي باللهجة، احذف كل جملة شارحة أو مفتعلة، وأعط كل شخصية بصمة كلام واضحة.",
+short:"اختصر السيناريو إلى نحو ثلثي طوله الحالي مع الحفاظ على الحبكة والذروة والقفلة؛ ادمج أو احذف ما لا يخدم القصة، وحدّث meta.dur بالمدة الجديدة التقريبية بالثواني.",
+expand:"وسّع الأحداث: أضف مشهداً أو مشهدين يعمّقان الصراع أو يكشفان جانباً من الشخصيات، وطوّر المشاهد الحالية حيث يلزم، وحدّث meta.dur بالمدة الجديدة التقريبية بالثواني."};
+function renderRoomHead(){const p=S.cur;if(!p)return;
+  $("#pName").value=p.name;
+  $("#pMeta").innerHTML=[typeOf(p.type).name,dialectName(p),durLabel(p.dur),p.aud].map(x=>`<span class="badge">${esc(x)}</span>`).join("")+(p.demo?'<span class="badge demo">تجريبي</span>':'<span class="badge live">توليد حي</span>');
+  $("#demoNote").innerHTML=!p.demo?"":`<div class="note" style="margin-bottom:12px">${p.sample?"<b>نموذج جاهز</b> كُتب لعرض قدرات المنصة. أي تعديل تجريه يحفظ نسخة في أعمالك.":`<b>محتوى تجريبي:</b> هذا سيناريو نموذجي مكتوب مسبقاً لعرض تجربة المنصة، وليس توليداً من فكرتك «${esc(trim(p.idea,70))}».`}${Engine.sample&&!p.sample?' <button type="button" class="btn green sm" data-act="regen-live" style="margin-top:8px">ولّده من فكرتك بالتوليد الحي</button>':""}</div>`;
+}
+function renderRoom(){const p=S.cur;$("#roomEmpty").hidden=!!p;$("#roomBody").hidden=!p;$("#fab").hidden=!p;if(!p)return;
+  renderRoomHead();
+  $("#tabs").innerHTML=TABS.map(t=>`<button type="button" role="tab" data-tab="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join("");
+  $("#toolsWrap").hidden=S.tab!=="script";
+  $("#tools").innerHTML=TOOLS.map(t=>`<button type="button" class="chip" data-tool="${t[0]}" ${t[0]==="undo"&&!S.hist.length?"disabled style=\"opacity:.45\"":""}>${t[1]}</button>`).join("");
+  renderTab();renderChat();
+}
+function renderTab(){const p=S.cur,b=$("#tabBody");
+  if(S.tab==="script")b.innerHTML=paperHTML(p,!S.busy);
+  else if(S.tab==="story")b.innerHTML=storyHTML(p);
+  else if(S.tab==="chars")b.innerHTML=charsHTML(p);
+  else if(S.tab==="prod")b.innerHTML=prodHTML(p);
+  else b.innerHTML=reviewHTML(p);
+  if(S.tab==="script"&&S.flash.length){const f=S.flash;S.flash=[];f.forEach(i=>{const el=$("#sc"+i);if(el)el.classList.add("flash")});const first=$("#sc"+f[0]);if(first)first.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+const ce=(t,attrs,edit,tag,cls)=>`<${tag} class="${cls||""}"${edit?` contenteditable="true" spellcheck="false" ${attrs}`:""}>${esc(t)}</${tag}>`;
+function sceneHTML(sc,i,edit,preview){const A=(b,f)=>`data-i="${i}" data-b="${b}" data-f="${f}"`,H=f=>`data-i="${i}" data-f="${f}"`;
+  const beats=sc.beats.map((b,j)=>b.k==="d"?`<div class="b-d">${ce(b.c,A(j,"c"),edit,"span","c")}${b.p?ce(b.p,A(j,"p"),edit,"span","p"):""}${ce(b.t,A(j,"t"),edit,"span","t")}</div>`
+    :b.k==="v"?`<div class="b-v"><span class="c">${esc(b.c||"تعليق صوتي")} — صوت</span><br>${ce(b.t,A(j,"t"),edit,"span","")}</div>`
+    :b.k==="s"?`<div class="b-s">${ce(b.t,A(j,"t"),edit,"span","")}</div>`
+    :ce(b.t,A(j,"t"),edit,"p","b-a")).join("");
+  return `<section class="scene" id="${preview?"pv":"sc"}${i}"><div class="sh2"><span>المشهد ${ar(i+1)} — ${ce(sc.ie,H("ie"),edit,"span","")} — ${ce(sc.place,H("place"),edit,"span","")} — ${ce(sc.time,H("time"),edit,"span","")}</span><span class="d">≈ ${fmtSecs(sceneSecs(sc))}</span></div>${beats}
+  ${sc.vis?`<div class="vis"><b>توجيه إخراجي:</b> ${ce(sc.vis,H("vis"),edit,"span","")}</div>`:""}
+  ${edit&&!preview?`<div class="stool"><button type="button" data-sa="rw" data-i="${i}">أعد كتابة المشهد</button><button type="button" data-sa="focus" data-i="${i}">وجّه المخرج لهذا المشهد</button><button type="button" data-sa="del" data-i="${i}">احذف المشهد</button></div>`:""}</section>`}
+function paperHTML(p,edit){const s=p.script;
+  return `<article class="paper${S.busy?" busy":""}" id="paper"><div class="tp">${ce(s.title||p.name,'data-f="title"',edit,"h2","")}<p>${esc(s.logline)}</p>
+  <dl><dt>نوع العمل</dt><dd>${esc(typeOf(p.type).name)}${s.genre?" — "+esc(s.genre):""}</dd><dt>المدة</dt><dd>${esc(durLabel(p.dur))}</dd><dt>المكان</dt><dd>${esc(s.location||"—")}</dd><dt>اللهجة</dt><dd>${esc(dialectName(p))}</dd><dt>الشخصيات</dt><dd>${esc(s.characters.map(c=>c.n+(c.age?" ("+c.age+")":"")).join("، ")||"—")}</dd></dl>
+  ${s.scope_note?`<p class="vis" style="margin-top:14px">${esc(s.scope_note)}</p>`:""}</div>
+  ${s.scenes.map((sc,i)=>sceneHTML(sc,i,edit)).join("")||'<p class="b-a">لا توجد مشاهد.</p>'}
+  ${s.message?`<p class="endmsg">${esc(s.message)}</p>`:""}</article>${edit?'<p class="mute tiny" style="margin-top:10px">اضغط على أي سطر لتعديله مباشرة. التعديلات تُحفظ تلقائياً، و«تراجع» يعيد آخر نسخة.</p>':""}`}
+function storyHTML(p){const s=p.script,a=s.analysis;
+  return `<div class="card" style="margin-bottom:14px"><h3 style="color:var(--sand2);margin-bottom:6px">الفكرة الرئيسية</h3><p style="font-size:18px">${esc(s.logline)}</p><div class="row" style="margin-top:10px">${s.genre?`<span class="badge">${esc(s.genre)}</span>`:""}<span class="badge">${esc(dialectName(p))}</span></div>${s.dialect_reason?`<p class="mute small" style="margin-top:8px">سبب اختيار اللهجة: ${esc(s.dialect_reason)}</p>`:""}</div>
+  <div class="card" style="margin-bottom:14px"><h3 style="color:var(--sand2);margin-bottom:6px">ملخص القصة</h3><p>${esc(s.synopsis)}</p></div>
+  <h3 style="margin:24px 0 10px">تحليل الفكرة</h3>
+  <div class="kv"><div class="card"><h3>الصراع الدرامي</h3><p>${esc(a.conflict||"—")}</p></div><div class="card"><h3>الرسالة</h3><p>${esc(a.message||s.message||"—")}</p></div>
+  <div class="card"><h3>نقاط ضعف الفكرة الأولية</h3><ul>${li(a.weaknesses)}</ul></div><div class="card"><h3>التحسينات الإبداعية المطبقة</h3><ul>${li(a.improvements)}</ul></div>
+  ${a.potential?`<div class="card" style="grid-column:1/-1"><h3>إمكانية التطوير</h3><p>${esc(a.potential)}</p></div>`:""}</div>
+  <h3 style="margin:24px 0 10px">${p.type==="series"?"الحلقات":"بنية الحبكة"}</h3><div class="ol">${s.outline.map(o=>`<div><b>${esc(o.label)}</b><span>${esc(o.text)}</span></div>`).join("")||"<p class='mute'>—</p>"}</div>
+  <div class="kv" style="margin-top:24px"><div class="card"><h3>التوجيهات البصرية والإخراجية</h3><ul>${li(s.directing)}</ul></div><div class="card"><h3>النهاية والرسالة</h3><p>${esc(s.ending||"—")}</p>${s.message?`<p style="margin-top:8px;font-weight:600">${esc(s.message)}</p>`:""}</div></div>`}
+function charsHTML(p){const s=p.script;
+  return `<div class="chars">${s.characters.map(c=>`<div class="card"><h3>${esc(c.n)} <span class="mute small">${esc(c.age)}</span></h3><dl><dt>الدور</dt><dd>${esc(c.role||"—")}</dd><dt>الشخصية</dt><dd>${esc(c.pers||"—")}</dd><dt>طريقة الكلام</dt><dd>${esc(c.speech||"—")}</dd><dt>اللهجة</dt><dd>${esc(c.dia||"—")}</dd><dt>الدوافع</dt><dd>${esc(c.motive||"—")}</dd><dt>العلاقات</dt><dd>${esc(c.rel||"—")}</dd><dt>حضورها</dt><dd>${ar(s.scenes.filter(sc=>sceneCast(sc).includes(c.n)).length)} مشاهد</dd></dl></div>`).join("")}</div>
+  <div class="row" style="margin-top:16px"><button type="button" class="btn ghost sm" data-tool="addc">إضافة شخصية</button><button type="button" class="btn ghost sm" data-tool="delc">حذف شخصية</button></div>`}
+function prodHTML(p){const s=p.script,sc=s.scenes;const tot=sc.reduce((a,x)=>a+sceneSecs(x),0);
+  const locs=new Set(sc.map(x=>(x.place||"").replace(/^(الحلقة|اللقطة)\s*[\d٠-٩]+\s*—\s*/,"").split("(")[0].trim()));const cast=new Set();sc.forEach(x=>sceneCast(x).forEach(c=>cast.add(c)));
+  const days=schedule(sc);const ai=s.prod&&s.prod.length===sc.length;
+  return `<div class="stats"><div><b>${ar(sc.length)}</b><span>مشاهد</span></div><div><b>${ar(locs.size)}</b><span>مواقع تصوير</span></div><div><b>${ar(cast.size)}</b><span>ممثلون بأدوار ناطقة</span></div><div><b>${fmtSecs(tot)}</b><span>المدة التقديرية</span></div><div><b>${ar(days.length)}</b><span>${days.length>2&&days.length<11?"أيام تصوير":"يوم تصوير"}</span></div></div>
+  <h3 style="margin-bottom:10px">تقسيم المشاهد</h3><table class="stack"><thead><tr><th>#</th><th>المشهد</th><th>داخلي/خارجي</th><th>الوقت</th><th>الممثلون</th><th>المدة</th></tr></thead><tbody>${sc.map((x,i)=>`<tr><td>${ar(i+1)}</td><td>${esc(x.place)}</td><td>${esc(x.ie)}</td><td>${esc(x.time)}</td><td>${esc(sceneCast(x).join("، ")||"—")}</td><td class="n">${fmtSecs(sceneSecs(x))}</td></tr>`).join("")}</tbody></table>
+  <div class="sh" style="margin-top:28px;margin-bottom:12px"><div><h3>اقتراحات التصوير والصوت</h3><p class="mute small">${ai?"اقتراحات مسرود لكل مشهد.":"اقتراحات آلية مبدئية مبنية على نص المشهد وأسلوبه."}</p></div>${Engine.live()?`<button type="button" class="btn ghost sm" data-act="prod-ai">${ai?"أعد الاقتراح":"اقترح بالذكاء الاصطناعي"}</button>`:""}</div>
+  <div class="chars">${sc.map((x,i)=>{const q=ai?s.prod[i]:localProd(x,p.styles);return `<div class="card"><h3>المشهد ${ar(i+1)} <span class="mute small">${esc(trim(x.place,34))}</span></h3><dl><dt>اللقطات</dt><dd>${esc(q.shots.join("، ")||"—")}</dd><dt>الكاميرا</dt><dd>${esc(q.cam||"—")}</dd><dt>المؤثرات</dt><dd>${esc(q.sfx.join("، ")||"—")}</dd><dt>الموسيقى</dt><dd>${esc(q.music||"—")}</dd><dt>الديكور</dt><dd>${esc(q.set||"—")}</dd><dt>الملابس</dt><dd>${esc(q.ward||"—")}</dd></dl></div>`}).join("")}</div>
+  <h3 style="margin:28px 0 10px">جدول تصوير مبدئي</h3><div class="ol">${days.map((d,k)=>`<div><b>اليوم ${ar(k+1)}</b><span>${d.groups.map(g=>`${esc(g.loc)} (${esc(g.ie)}) — المشاهد ${g.idx.map(i=>ar(i+1)).join("، ")} — ${esc([...g.cast].join("، ")||"بلا حوار")}`).join("<br>")}</span></div>`).join("")}</div>
+  <p class="mute tiny" style="margin-top:10px">التجميع حسب الموقع ونوعه، بحد تقريبي ٨ دقائق نهائية لكل يوم. عدّله حسب توفر الممثلين والمواقع.</p>`}
+function reviewHTML(p){const s=p.script;const tot=s.scenes.reduce((a,x)=>a+sceneSecs(x),0);const pct=Math.round(tot/Math.max(1,p.dur)*100);
+  const partial=!!s.scope_note;
+  return `<div class="card" style="margin-bottom:16px"><h3>ملاءمة المدة</h3><p class="mute small" style="margin-top:4px">${partial?`المكتوب مشاهد مفتاحية فقط (${fmtSecs(tot)} من ${esc(durLabel(p.dur))}) كما هو موضح في النطاق.`:`التقدير ${fmtSecs(tot)} من ${esc(durLabel(p.dur))} المستهدفة — ${pct>=80&&pct<=125?"مناسب":pct<80?"أقصر من المطلوب؛ جرّب «توسيع الأحداث»":"أطول من المطلوب؛ جرّب «اختصار السيناريو»"}.`}</p><div class="meter" aria-hidden="true"><i style="width:${Math.min(100,pct)}%"></i></div><p class="mute tiny" style="margin-top:6px">حساب تقريبي: نحو كلمتين منطوقتين في الثانية، مع زمن للوصف والحركة.</p></div>
+  <div class="sh" style="margin-bottom:6px"><h3>المراجعة الإبداعية</h3>${Engine.live()?'<button type="button" class="btn ghost sm" data-act="rerev">أعد المراجعة</button>':""}</div>
+  ${s.review.length?s.review.map(r=>`<div class="chk"><i class="${r.ok?"":"w"}">${r.ok?"✓":"!"}</i><div><b>${esc(r.k)}</b><p class="mute small">${esc(r.note)}</p>${!r.ok?`<div class="row"><button type="button" class="btn ghost sm" data-fix="${esc("عالج هذه الملاحظة: "+r.k+" — "+r.note)}">عالجها مع المخرج</button></div>`:""}</div></div>`).join(""):'<p class="mute">لا توجد مراجعة بعد.</p>'}
+  ${s.suggestions&&s.suggestions.length?`<h3 style="margin:22px 0 10px">تحسينات مقترحة</h3>${s.suggestions.map(x=>`<div class="chk"><i>+</i><div><p>${esc(x)}</p><div class="row"><button type="button" class="btn ghost sm" data-fix="${esc(x)}">نفّذ مع المخرج</button></div></div></div>`).join("")}`:""}`}
+
+/* ---------- المخرج الإبداعي ---------- */
+function renderChat(){const p=S.cur;if(!p)return;const m=$("#msgs");
+  const list=p.chat&&p.chat.length?p.chat:[{r:"a",t:"أهلاً، أنا المخرج الإبداعي. اطلب أي تعديل على السيناريو، أو اختر مشهداً عبر «وجّه المخرج لهذا المشهد»."}];
+  m.innerHTML=list.map(x=>`<div class="msg ${x.r==="u"?"u":x.r==="sys"?"sys":"a"}">${esc(x.t)}</div>`).join("")+(S.busy?'<div class="msg a">المخرج يكتب…</div>':"");m.scrollTop=m.scrollHeight;
+  $("#focusTxt").innerHTML=S.focus!=null?`التركيز على المشهد ${ar(S.focus+1)} <button type="button" class="btn ghost sm" data-act="unfocus" style="min-height:30px;padding:2px 10px">إلغاء التركيز</button>`:"";
+  const sug=[...(p.script.suggestions||[]).slice(0,1),"خل النهاية أكثر إضحاكاً","أبي الحوار يكون حجازي أكثر وطبيعي","أضف مفاجأة في نهاية المشهد"];
+  $("#sugg").innerHTML=sug.slice(0,4).map(x=>`<button type="button" data-sug="${esc(x)}">${esc(trim(x,46))}</button>`).join("");
+  $("#dirSend").textContent=S.busy?"إيقاف":"أرسل";
+}
+function pushChat(r,t){const p=S.cur;p.chat=p.chat||[];p.chat.push({r,t})}
+async function runDirector(instr,{focus=S.focus,label,after}={}){const p=S.cur;if(!p||S.busy)return;
+  S.busy=true;pushChat("u",label||instr);renderChat();if(S.tab==="script")renderTab();
+  const ctl=new AbortController();S.ctl=ctl;
+  try{const r=await Engine.direct(briefOf(p),p.script,instr,focus,ctl.signal,p.demoId);
+    if(r.any){materialize();S.hist.push(clone(p.script));if(S.hist.length>20)S.hist.shift();p.script=r.script;if(r.meta&&+r.meta.dur>0)p.dur=Math.round(+r.meta.dur);if(after)after(p);S.flash=r.changed||[]}
+    pushChat(r.any?"a":"sys",r.reply);save(p);
+  }catch(e){pushChat("sys",e&&e.code==="cancelled"?"أوقفت التعديل.":errMsg(e));if(FATAL.includes(e&&e.code)){goDemo();pushChat("sys","تحوّلنا إلى الوضع التجريبي.")}}
+  finally{S.busy=false;if(S.cur===p&&S.view==="room"){renderRoom()}}
+}
+function tool(k){const p=S.cur;if(!p)return;
+  if(k==="undo"){if(!S.hist.length)return;p.script=S.hist.pop();save(p);renderRoom();toast("عادت النسخة السابقة");return}
+  if(k==="export")return exportDlg(p);
+  if(INSTR[k])return runDirector(INSTR[k],{focus:null,label:TOOLS.find(t=>t[0]===k)[1]});
+  if(k==="dialect"){let pick=null;return dlg({title:"تغيير اللهجة",body:`<p class="mute small" style="margin-bottom:12px">يعيد المخرج كتابة الحوار كاملاً باللهجة الجديدة مع الحفاظ على الأحداث والنكات.</p><div class="opts">${DIALECTS.filter(d=>d.id!=="auto").map(d=>`<button type="button" class="opt" data-pd="${d.id}" aria-pressed="false"><b>${esc(d.name)}</b><q>«${esc(d.q)}»</q></button>`).join("")}</div>`,
+    onOpen:r=>chipsSingle(r,"[data-pd]",b=>{pick=b.dataset.pd}),actions:[{label:"غيّر اللهجة",fn:()=>{if(!pick){toast("اختر لهجة");return false}const d=diaOf(pick);runDirector(`أعد كتابة كل الحوارات باللهجة ${d.name} (${d.reg}). ${d.guide} حافظ على المعنى والأحداث والنكات والإيقاع، وحدّث حقل dia للشخصيات.`,{focus:null,label:"غيّر اللهجة إلى "+d.name,after:q=>{q.dialect=pick;q.script.dialect_used=d.name}})}}]})}
+  if(k==="addc")return dlg({title:"إضافة شخصية",body:`<div class="field"><label class="f" for="nc1">الاسم (اختياري)</label><input type="text" id="nc1"></div><div class="field"><label class="f" for="nc2">وصفها ودورها</label><textarea id="nc2" rows="3" placeholder="مثلاً: زميل فضولي يكتشف السر ويبتز البطل بلطف"></textarea></div>`,
+    actions:[{label:"أضف",fn:r=>{const n=r.querySelector("#nc1").value.trim(),d=r.querySelector("#nc2").value.trim();runDirector(`أضف شخصية جديدة${n?" اسمها "+n:""}: ${d||"اقترح شخصية تضيف بعداً جديداً للقصة"}. أعطها دوراً حقيقياً وسطوراً تؤثر في الأحداث، وأضفها إلى characters.`,{focus:null,label:"أضف شخصية"+(n?": "+n:"")})}}]});
+  if(k==="delc"){let pick=null;if(!p.script.characters.length){toast("لا توجد شخصيات");return}return dlg({title:"حذف شخصية",body:`<div class="row">${p.script.characters.map((c,i)=>`<button type="button" class="chip" data-pc="${i}" aria-pressed="false">${esc(c.n)}</button>`).join("")}</div>`,
+    onOpen:r=>chipsSingle(r,"[data-pc]",b=>{pick=p.script.characters[+b.dataset.pc].n}),actions:[{label:"احذف",fn:()=>{if(!pick){toast("اختر شخصية");return false}runDirector(`احذف شخصية «${pick}» من السيناريو وأزل حوارها، ووزّع وظيفتها الدرامية على الشخصيات الباقية بحيث تبقى القصة مترابطة، وحدّث characters.`,{focus:null,label:"احذف شخصية "+pick})}}]})}
+  if(k==="ending"){let dir="";return dlg({title:"تغيير النهاية",body:`<div class="row" style="margin-bottom:12px">${["نهاية مفاجئة","نهاية أكثر إضحاكاً","نهاية مؤثرة","نهاية مفتوحة"].map(x=>`<button type="button" class="chip" data-pe="${x}" aria-pressed="false">${x}</button>`).join("")}</div><label class="f" for="ne1">أو صف النهاية التي تريدها</label><textarea id="ne1" rows="3"></textarea>`,
+    onOpen:r=>chipsSingle(r,"[data-pe]",b=>{dir=b.dataset.pe}),actions:[{label:"غيّر النهاية",fn:r=>{const t=r.querySelector("#ne1").value.trim()||dir||"نهاية أقوى وغير متوقعة";runDirector(`غيّر النهاية: ${t}. عدّل المشاهد الأخيرة وما يلزم قبلها للترابط، وحدّث ending و message.`,{focus:null,label:"غيّر النهاية: "+t})}}]})}
+  if(k==="toad"){let dur=30;return dlg({title:"تحويل إلى إعلان",body:`<p class="mute small" style="margin-bottom:12px">ينشئ مسرود مشروعاً جديداً بإعلان مبني على نفس الفكرة والشخصيات، ويبقى الأصل كما هو.</p><div class="field"><label class="f" for="ta1">العلامة التجارية (اختياري)</label><input type="text" id="ta1" placeholder="اتركه فارغاً لعلامة افتراضية"></div><div class="field"><label class="f" for="ta2">المنتج أو الخدمة</label><input type="text" id="ta2"></div><span class="f">المدة</span><div class="row">${[[15,"١٥ ثانية"],[30,"٣٠ ثانية"],[60,"٦٠ ثانية"]].map(d=>`<button type="button" class="chip" data-tdur="${d[0]}" aria-pressed="${d[0]===30}">${d[1]}</button>`).join("")}</div>`,
+    onOpen:r=>chipsSingle(r,"[data-tdur]",b=>{dur=+b.dataset.tdur}),actions:[{label:"حوّل",fn:r=>{const br=r.querySelector("#ta1").value.trim(),pr=r.querySelector("#ta2").value.trim();convert(p,"ad",dur,{brand:br||"علامة افتراضية يقترحها مسرود",product:pr||"منتج يناسب الفكرة",edge:"",aud:p.aud,msg:"",plat:["Instagram","TikTok"]})}}]})}
+  if(k==="toshort"){let dur=300;return dlg({title:"تحويل إلى فيلم قصير",body:`<p class="mute small" style="margin-bottom:12px">ينشئ مسرود مشروعاً جديداً: فيلم قصير بصراع أعمق وتحوّل في الشخصية، مبني على نفس الفكرة.</p><span class="f">المدة</span><div class="row">${[[180,"٣ دقائق"],[300,"٥ دقائق"],[600,"١٠ دقائق"],[900,"١٥ دقيقة"]].map(d=>`<button type="button" class="chip" data-tdur="${d[0]}" aria-pressed="${d[0]===300}">${d[1]}</button>`).join("")}</div>`,
+    onOpen:r=>chipsSingle(r,"[data-tdur]",b=>{dur=+b.dataset.tdur}),actions:[{label:"حوّل",fn:()=>convert(p,"short",dur,null)}]})}
+}
+function convert(p,type,dur,brand){const s=p.script;
+  const idea=`${p.idea}\n\nتحويل من عمل قائم (${typeOf(p.type).name}) بعنوان «${s.title}»:\n${s.synopsis}\nالشخصيات: ${s.characters.map(c=>c.n+" — "+c.role).join("، ")}\nحافظ على روح الفكرة والشخصيات الأساسية واللهجة، وأعد بناءها لتناسب النوع الجديد.`;
+  startGen({idea,type,dialect:p.dialect,styles:type==="ad"?["إعلاني إبداعي"].concat(p.styles.filter(x=>x!=="إعلاني إبداعي").slice(0,1)):p.styles.filter(x=>x!=="إعلاني إبداعي"),dur,aud:type==="ad"?"عملاء علامة تجارية":p.aud,audCustom:p.audCustom,brand})}
+
+/* ---------- التصدير ---------- */
+const fname=(p,ext)=>(p.name||"سيناريو").replace(/[\\/:*?"<>|]+/g," ").trim().slice(0,80)+"."+ext;
+async function saveFile(name,data){if(!S.dl){toast("التنزيل غير متاح في هذا العرض؛ استخدم «نسخ النص».");return}
+  try{await S.dl.save({filename:name,data});toast("جاهز: "+name)}catch(e){toast(e&&e.code==="declined"?"أُلغي التنزيل":e&&e.code==="host_unavailable"?"هذا التطبيق لا يحفظ الملفات؛ افتح الصفحة في المتصفح.":"تعذّر حفظ الملف")}}
+/* PDF: تنضيد على canvas سطراً سطراً (الاتجاه والتشكيل العربي صحيحان في كل المتصفحات)، ثم صفحات A4 عبر jsPDF */
+async function exportPDF(p){toast("جارٍ تجهيز ملف PDF…");
+  try{await loadScript(JSPDF);const fonts=['600 50px "Reem Kufi"','400 27px "Noto Naskh Arabic"','700 27px "Noto Naskh Arabic"','700 24px "IBM Plex Sans Arabic"','400 22px "IBM Plex Sans Arabic"'];
+    if(document.fonts){await Promise.all(fonts.map(f=>document.fonts.load(f,"عربي").catch(()=>{})))}
+    const pages=typeset(p),pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
+    pages.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.9),"JPEG",0,0,210,297)});
+    await saveFile(fname(p,"pdf"),pdf.output("blob"))}catch(e){toast("تعذّر إنشاء PDF")}}
+function typeset(p){const s=p.script,W=1240,H=1754,M=110,R=W-M,CW=W-2*M;const pages=[];let c,x,y;
+  const UI='"IBM Plex Sans Arabic",sans-serif',NS='"Noto Naskh Arabic","IBM Plex Sans Arabic",serif',KF='"Reem Kufi","IBM Plex Sans Arabic",sans-serif';
+  const page=()=>{c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.direction="rtl";x.textBaseline="alphabetic";pages.push(c);y=M;
+    x.font="400 20px "+UI;x.fillStyle="#9a8f7c";x.textAlign="center";x.fillText("— "+ar(pages.length)+" —",W/2,H-55);x.textAlign="right";x.fillText(s.title||p.name,R,H-55);x.textAlign="left";x.direction="ltr";x.fillText("MASROOD | مسرود",M,H-55);x.direction="rtl"};
+  const wrap=(t,font,w)=>{x.font=font;const out=[];String(t||"").split(/\n/).forEach(par=>{let line="";par.split(/\s+/).filter(Boolean).forEach(word=>{const tr=line?line+" "+word:word;if(x.measureText(tr).width>w&&line){out.push(line);line=word}else line=tr});if(line)out.push(line)});return out};
+  const need=h=>{if(y+h>H-M)page()};
+  const block=(t,{font,size,lh,align="right",color="#1d1b18",w=CW,before=0,after=10,keep})=>{const f=font.replace("{s}",size),L=wrap(t,f,w),h=L.length*lh;y+=before;if(keep||h<H-2*M)need(Math.min(h,lh*3));
+    L.forEach(l=>{need(lh);x.font=f;x.fillStyle=color;x.textAlign=align;x.fillText(l,align==="center"?W/2:R,y+lh*.78);y+=lh});y+=after};
+  page();
+  block(s.title||p.name,{font:"600 {s}px "+KF,size:54,lh:76,align:"center",after:6});
+  block(s.logline,{font:"400 {s}px "+NS,size:25,lh:44,align:"center",color:"#5d5444",w:CW*.85,after:26});
+  [["نوع العمل",typeOf(p.type).name+(s.genre?" — "+s.genre:"")],["المدة",durLabel(p.dur)],["المكان",s.location||"—"],["اللهجة",dialectName(p)],["الشخصيات",s.characters.map(c=>c.n+(c.role?" ("+c.role+")":"")).join("، ")]].forEach(r=>{
+    x.font="700 22px "+UI;const lw=150;const L=wrap(r[1],"400 23px "+NS,CW-lw-20);need(L.length*38);x.fillStyle="#5d5444";x.textAlign="right";x.fillText(r[0],R,y+30);
+    L.forEach(l=>{x.font="400 23px "+NS;x.fillStyle="#1d1b18";x.fillText(l,R-lw,y+30);y+=38});y+=4});
+  if(s.scope_note)block(s.scope_note,{font:"400 {s}px "+UI,size:20,lh:34,color:"#4c5a4f",before:8});
+  y+=14;x.strokeStyle="#ddd2bb";x.lineWidth=2;x.beginPath();x.moveTo(M,y);x.lineTo(R,y);x.stroke();y+=24;
+  s.scenes.forEach((sc,i)=>{need(160);const hd=`المشهد ${ar(i+1)} — ${sc.ie} — ${sc.place} — ${sc.time}`;const L=wrap(hd,"700 23px "+UI,CW-30);
+    x.fillStyle="#efe7d6";x.fillRect(M,y,CW,L.length*38+16);x.fillStyle="#1d1b18";x.textAlign="right";x.font="700 23px "+UI;L.forEach((l,k)=>x.fillText(l,R-15,y+38*k+36));y+=L.length*38+30;
+    sc.beats.forEach(b=>{
+      if(b.k==="d"||b.k==="v"){const nm=b.k==="v"?(b.c||"تعليق صوتي")+" — صوت":b.c;const TL=wrap(b.t,"400 27px "+NS,CW*.66);need(40+(b.p?34:0)+Math.min(TL.length,3)*46);
+        block(nm,{font:"700 {s}px "+UI,size:23,lh:38,align:"center",after:0,before:6});if(b.p)block("("+b.p+")",{font:"400 {s}px "+NS,size:22,lh:34,align:"center",color:"#6b604d",after:0});
+        block(b.t,{font:"400 {s}px "+NS,size:27,lh:46,align:"center",w:CW*.66,after:12})}
+      else if(b.k==="s"){const TL=wrap(b.t,"700 24px "+UI,CW*.6);const h=TL.length*40+44;need(h+10);x.strokeStyle="#1d1b18";x.lineWidth=2.5;x.strokeRect(W/2-CW*.34,y,CW*.68,h);
+        x.font="400 18px "+UI;x.fillStyle="#6b604d";x.textAlign="center";x.fillText("نص على الشاشة",W/2,y+30);x.font="700 24px "+UI;x.fillStyle="#1d1b18";TL.forEach((l,k)=>x.fillText(l,W/2,y+66+k*40));y+=h+16}
+      else block(b.t,{font:"400 {s}px "+NS,size:27,lh:48,after:10})});
+    if(sc.vis)block("توجيه إخراجي: "+sc.vis,{font:"400 {s}px "+UI,size:20,lh:34,color:"#4c5a4f",before:4});
+    y+=22});
+  if(s.message)block(s.message,{font:"700 {s}px "+NS,size:28,lh:48,align:"center",before:16});
+  return pages}
+async function exportDOCX(p){toast("جارٍ تجهيز ملف Word…");try{await loadScript(DOCX);const D=window.docx,s=p.script;const F={ascii:"Arial",cs:"Arial",hAnsi:"Arial"};
+  const R=(t,o={})=>new D.TextRun({text:t,rightToLeft:true,font:F,size:o.size||24,sizeComplexScript:o.size||24,bold:!!o.b,boldComplexScript:!!o.b,color:o.color});
+  const P=(t,o={})=>new D.Paragraph({bidirectional:true,alignment:o.center?D.AlignmentType.CENTER:undefined,spacing:{after:o.after==null?120:o.after,before:o.before||0},shading:o.shade?{type:D.ShadingType.CLEAR,fill:"EFE7D6",color:"auto"}:undefined,children:Array.isArray(t)?t:[R(t,o)]});
+  const kids=[P(s.title||p.name,{center:1,b:1,size:40,after:120}),P(s.logline,{center:1,after:240,color:"555555"})];
+  [["نوع العمل",typeOf(p.type).name],["المدة",durLabel(p.dur)],["المكان",s.location||"—"],["اللهجة",dialectName(p)],["الشخصيات",s.characters.map(c=>c.n+" — "+c.role).join("، ")]].forEach(x=>kids.push(P([R(x[0]+": ",{b:1}),R(x[1])],{after:40})));
+  s.scenes.forEach((sc,i)=>{kids.push(P(`المشهد ${ar(i+1)} — ${sc.ie} — ${sc.place} — ${sc.time}`,{b:1,shade:1,before:280,after:120}));
+    sc.beats.forEach(b=>{if(b.k==="d"){kids.push(P(b.c,{center:1,b:1,after:0}));if(b.p)kids.push(P("("+b.p+")",{center:1,after:0,color:"6B604D",size:22}));kids.push(P(b.t,{center:1}))}else if(b.k==="v"){kids.push(P(`${b.c||"تعليق صوتي"} — صوت`,{center:1,b:1,after:0}));kids.push(P(b.t,{center:1}))}else if(b.k==="s")kids.push(P("[نص على الشاشة] "+b.t,{center:1,b:1}));else kids.push(P(b.t))});
+    if(sc.vis)kids.push(P("توجيه إخراجي: "+sc.vis,{size:21,color:"4C5A4F"}))});
+  if(s.message)kids.push(P(s.message,{center:1,b:1,before:300}));
+  const doc=new D.Document({creator:"مسرود",title:s.title||p.name,sections:[{properties:{page:{margin:{top:1200,bottom:1200,left:1200,right:1200}}},children:kids}]});
+  await saveFile(fname(p,"docx"),await D.Packer.toBlob(doc))}catch(e){toast("تعذّر إنشاء ملف Word")}}
+function metaLine(p){return `${typeOf(p.type).name} · ${durLabel(p.dur)} · ${dialectName(p)}`}
+async function copyText(p){const t=screenplayText(p.script,metaLine(p));try{await navigator.clipboard.writeText(t);toast("نُسخ السيناريو")}catch(e){dlg({title:"انسخ النص",body:`<textarea rows="12" readonly>${esc(t)}</textarea>`,cancel:"إغلاق"})}}
+function exportDlg(p){dlg({title:"تصدير السيناريو",body:`<p class="mute small" style="margin-bottom:14px">${esc(p.name)} — ${ar(p.script.scenes.length)} مشاهد</p><div class="opts"><button type="button" class="opt" data-ex="pdf"><b>PDF</b><small>للقراءة والطباعة والمشاركة</small></button><button type="button" class="opt" data-ex="docx"><b>Word</b><small>ملف .docx قابل للتعديل</small></button><button type="button" class="opt" data-ex="txt"><b>نص عادي</b><small>ملف .txt بتنسيق السيناريو</small></button><button type="button" class="opt" data-ex="copy"><b>نسخ النص</b><small>للصق في أي مكان</small></button></div>`,cancel:"إغلاق",
+  onOpen:r=>r.querySelectorAll("[data-ex]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.ex;r.innerHTML="";if(k==="pdf")exportPDF(p);else if(k==="docx")exportDOCX(p);else if(k==="txt")saveFile(fname(p,"txt"),screenplayText(p.script,metaLine(p)));else copyText(p)}))})}
+
+/* ---------- المعرض ---------- */
+function projCard(p){return `<div class="card proj"><div class="meta"><span class="badge">${esc(typeOf(p.type).name)}</span><span class="badge">${esc(dialectName(p))}</span><span class="badge">${esc(durLabel(p.dur))}</span>${p.demo?'<span class="badge demo">تجريبي</span>':'<span class="badge live">توليد حي</span>'}</div><h3>${esc(p.name)}</h3><p class="mute small">${esc(trim((p.script&&p.script.logline)||p.idea,120))}</p><div class="dates">أُنشئ ${esc(fmtDate(p.created))}<br>آخر تعديل ${esc(fmtDate(p.updated))}</div><div class="acts"><button type="button" class="btn sm" data-p="open" data-id="${esc(p.id)}">فتح</button><button type="button" class="btn ghost sm" data-p="dup" data-id="${esc(p.id)}">استنساخ</button><button type="button" class="btn ghost sm" data-p="exp" data-id="${esc(p.id)}">تصدير</button><button type="button" class="btn ghost sm" data-p="del" data-id="${esc(p.id)}">حذف</button></div></div>`}
+function renderGallery(){const q=($("#gSearch").value||"").trim();
+  const list=S.projects.slice().sort((a,b)=>b.updated-a.updated).filter(p=>!q||[p.name,typeOf(p.type).name,dialectName(p),p.idea].join(" ").includes(q));
+  $("#projGrid").innerHTML=list.length?list.map(projCard).join(""):`<div class="empty" style="grid-column:1/-1"><h3>${S.projects.length?"لا نتائج":"لا توجد مشاريع بعد"}</h3><p class="mute" style="margin:8px 0 14px">${S.projects.length?"جرّب كلمة أخرى.":"ابدأ فكرتك الأولى، أو انسخ نموذجاً جاهزاً من الأسفل."}</p>${S.projects.length?"":'<a class="btn" href="#studio">ابدأ سرد قصتك</a>'}</div>`;
+  $("#sampleGrid").innerHTML=DEMOS.map(d=>sampleCard(d,true)).join("");updStoreNote()}
+function projAct(a,id){const p=S.projects.find(x=>x.id===id);if(!p)return;
+  if(a==="open"){S.cur=p;S.hist=[];S.tab="script";S.focus=null;go("room")}
+  else if(a==="dup"){const c=clone(p);c.id=uid();c.name=p.name+" (نسخة)";c.created=Date.now();save(c,true);renderGallery();toast("أُنشئت نسخة")}
+  else if(a==="exp")exportDlg(p);
+  else if(a==="del")dlg({title:"حذف المشروع",body:`<p>سيُحذف «${esc(p.name)}» نهائياً. لا يمكن التراجع.</p>`,actions:[{label:"احذف",cls:"",fn:()=>{S.projects=S.projects.filter(x=>x.id!==id);Store.local();Store.remove(id);if(S.cur&&S.cur.id===id)S.cur=null;renderGallery();toast("حُذف المشروع")}}]})}
+
+/* ---------- الإعلانات ---------- */
+const PLATS=["TikTok","Instagram","Snapchat","YouTube","X","التلفزيون"];
+function renderAds(){
+  if(!S.adInit){S.adInit=true;
+    $("#adPlat").innerHTML=PLATS.map(x=>`<button type="button" class="chip" data-plat="${x}" aria-pressed="${S.adf.plat.includes(x)}">${x}</button>`).join("");
+    $("#adDur").innerHTML=[[15,"١٥ ثانية"],[30,"٣٠ ثانية"],[60,"٦٠ ثانية"]].map(d=>`<button type="button" class="chip" data-adur="${d[0]}" aria-pressed="${S.adf.dur===d[0]}">${d[1]}</button>`).join("");
+    $("#adDia").innerHTML=DIALECTS.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");$("#adDia").value="auto";
+    $("#adPlat").addEventListener("click",e=>{const b=e.target.closest("[data-plat]");if(!b)return;const x=b.dataset.plat,i=S.adf.plat.indexOf(x);if(i>=0)S.adf.plat.splice(i,1);else S.adf.plat.push(x);b.setAttribute("aria-pressed",S.adf.plat.includes(x))});
+    chipsSingle($("#adDur"),"[data-adur]",b=>{S.adf.dur=+b.dataset.adur});
+    $("#adFill").addEventListener("click",()=>{const d=DEMOS.find(x=>x.id==="demo-ad").brand;$("#adBrand").value=d.brand;$("#adProduct").value=d.product;$("#adEdge").value=d.edge;$("#adAud").value=d.aud;$("#adMsg").value=d.msg;$("#adDia").value="hijazi"});
+    $("#adForm").addEventListener("submit",async e=>{e.preventDefault();if(S.ads.busy)return;
+      const f={brand:$("#adBrand").value.trim(),product:$("#adProduct").value.trim(),edge:$("#adEdge").value.trim(),aud:$("#adAud").value.trim(),msg:$("#adMsg").value.trim(),plat:S.adf.plat.slice(),dur:S.adf.dur,dialect:$("#adDia").value};
+      if(!f.brand||!f.product){toast("أدخل اسم العلامة والمنتج");return}
+      S.ads={busy:true,concepts:null,err:"",f,demo:!Engine.live()};renderAdOut();
+      try{S.ads.concepts=await Engine.ads(f)}catch(err){S.ads.err=errMsg(err);if(FATAL.includes(err&&err.code))goDemo()}S.ads.busy=false;renderAdOut();$("#adOut").scrollIntoView({behavior:"smooth",block:"start"})});
+  }
+  renderAdOut();
+}
+function renderAdOut(){const a=S.ads,o=$("#adOut");
+  if(a.busy){o.innerHTML=`<div class="card" style="margin-top:18px;text-align:center"><h3>مسرود يبني ثلاثة تصورات…</h3><p class="mute small" style="margin-top:6px">كوميديا مواقف، قصة إنسانية، وفكرة غير متوقعة</p></div>`;return}
+  if(a.err){o.innerHTML=`<div class="note err" style="margin-top:18px">${esc(a.err)}</div>`;return}
+  if(!a.concepts){o.innerHTML="";return}
+  o.innerHTML=`${a.demo?`<div class="note" style="margin-top:18px"><b>تصورات نموذجية:</b> في الوضع التجريبي تُعرض تصورات مكتوبة مسبقاً لعلامة افتراضية («فرن الحارة»)، ${a.f.brand!=="فرن الحارة"?`لا لعلامتك «${esc(a.f.brand)}».`:""}</div>`:""}
+  <div class="concepts">${a.concepts.map((c,i)=>`<div class="card concept"><span class="badge" style="align-self:flex-start">${esc(c.approach)}</span><h3>${esc(c.name)}</h3><p class="mute small">${esc(c.logline)}</p><div class="hook"><small style="font-family:var(--ui);color:#6b604d">الخطّاف</small><br>${esc(c.hook)}</div><ol>${c.beats.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><dl><dt>دمج المنتج</dt><dd>${esc(c.integration)}</dd><dt>الختام</dt><dd>${esc(c.cta)}</dd><dt>لماذا يناسب</dt><dd>${esc(c.why)}</dd></dl><button type="button" class="btn" data-dev="${i}" style="margin-top:auto">طوّر هذا التصور إلى سيناريو</button></div>`).join("")}</div>`}
+function develop(i){const a=S.ads,c=a.concepts[i],f=a.f;
+  const st=/كوميديا/.test(c.approach)?"كوميديا المواقف":/إنساني/.test(c.approach)?"عاطفي":"عبثي";
+  startGen({type:"ad",dialect:f.dialect,styles:[st,"إعلاني إبداعي"],dur:f.dur,aud:f.aud||"عملاء علامة تجارية",audCustom:"",idea:`إعلان لـ«${f.brand}»: ${f.product}`,brand:{brand:f.brand,product:f.product,edge:f.edge,aud:f.aud,msg:f.msg,plat:f.plat},
+    concept:`${c.name} (${c.approach}): ${c.logline}\nالخطّاف: ${c.hook}\nالتسلسل: ${c.beats.join(" ← ")}\nدمج المنتج: ${c.integration}\nالختام: ${c.cta}`})}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener("click",e=>{const t=e.target;let b;
+  if((b=t.closest("[data-sample]"))&&!t.closest("button"))return openSample(b.dataset.sample);
+  if(b=t.closest("[data-open-sample]"))return openSample(b.dataset.openSample);
+  if(b=t.closest("[data-copy-sample]"))return copySample(b.dataset.copySample);
+  if(b=t.closest("[data-p]"))return projAct(b.dataset.p,b.dataset.id);
+  if(b=t.closest("[data-tab]")){S.tab=b.dataset.tab;return renderRoom()}
+  if((b=t.closest("[data-tool]"))&&!b.disabled)return tool(b.dataset.tool);
+  if(b=t.closest("[data-sug]"))return runDirector(b.dataset.sug);
+  if(b=t.closest("[data-fix]")){S.tab="script";renderRoom();return runDirector(b.dataset.fix,{focus:null})}
+  if(b=t.closest("[data-dev]"))return develop(+b.dataset.dev);
+  if((b=t.closest("[data-step]"))&&S.view==="studio"){const i=+b.dataset.step;if(i>1&&!stepOk(1)){S.step=stepOk(0)?1:0}else if(i>0&&!stepOk(0))S.step=0;else S.step=i;return renderStudio()}
+  if(b=t.closest("[data-sa]")){const i=+b.dataset.i,a=b.dataset.sa;
+    if(a==="rw")return runDirector("أعد كتابة هذا المشهد ليكون أقوى وأطبع، مع الحفاظ على وظيفته في القصة وترابطه مع ما قبله وما بعده.",{focus:i,label:`أعد كتابة المشهد ${ar(i+1)}`});
+    if(a==="focus"){S.focus=i;renderChat();$("#aside").classList.add("open");$("#dirIn").focus();return}
+    if(a==="del")return dlg({title:"حذف المشهد",body:`<p>سيُحذف المشهد ${ar(i+1)}. يمكنك التراجع بعد الحذف.</p>`,actions:[{label:"احذف",fn:()=>{const p=S.cur;materialize();S.hist.push(clone(p.script));p.script.scenes.splice(i,1);if(S.focus===i)S.focus=null;save(p);renderRoom()}}]})}
+  if(b=t.closest("[data-act]")){const a=b.dataset.act;
+    if(a==="unfocus"){S.focus=null;return renderChat()}
+    if(a==="gen-retry"){const bb=S.gen.b;return startGen(bb)}
+    if(a==="gen-demo"){const bb=S.gen.b;goDemo();return startGen(bb)}
+    if(a==="gen-back"){S.gen=null;return renderStudio()}
+    if(a==="regen-live"){S.forceDemo=false;updMode();return startGen(briefOf(S.cur))}
+    if(a==="rerev")return rerev();
+    if(a==="prod-ai")return prodAI();}
+});
+document.addEventListener("keydown",e=>{const el=e.target;if((e.key==="Enter"||e.key===" ")&&el.matches&&el.matches('[role="button"][tabindex]')){e.preventDefault();el.click()}
+  if(el.isContentEditable&&e.key==="Enter"){e.preventDefault();el.blur()}});
+document.addEventListener("paste",e=>{const el=e.target.closest&&e.target.closest("[contenteditable]");if(!el)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text").replace(/\s*\n\s*/g," ");document.execCommand("insertText",false,t)});
+document.addEventListener("focusin",e=>{if(e.target.isContentEditable&&S.cur){S.snap=clone(S.cur.script);S.dirty=false}});
+document.addEventListener("input",e=>{const el=e.target.closest&&e.target.closest("[contenteditable]");if(!el||!S.cur)return;const s=S.cur.script,f=el.dataset.f,i=el.dataset.i,b=el.dataset.b,v=el.textContent.replace(/\s+/g," ").trim();
+  if(i==null){if(f==="title")s.title=v}else if(b==null){if(s.scenes[+i])s.scenes[+i][f]=v}else{const bt=s.scenes[+i]&&s.scenes[+i].beats[+b];if(bt)bt[f]=v}S.dirty=true});
+document.addEventListener("focusout",e=>{if(e.target.isContentEditable&&S.dirty&&S.cur){S.dirty=false;materialize();S.hist.push(S.snap);if(S.hist.length>20)S.hist.shift();save(S.cur);const u=$('[data-tool="undo"]');if(u){u.disabled=false;u.style.opacity=""}}});
+addEventListener("hashchange",route);
+$("#prevBtn").addEventListener("click",()=>{if(S.step>0){S.step--;renderStudio()}});
+$("#nextBtn").addEventListener("click",next);
+$("#stopBtn").addEventListener("click",()=>{if(S.ctl)S.ctl.abort()});
+$("#modeBtn").addEventListener("click",modeDlg);
+$("#gSearch").addEventListener("input",renderGallery);
+$("#pName").addEventListener("change",()=>{const p=S.cur;if(!p)return;const v=$("#pName").value.trim();if(!v){$("#pName").value=p.name;return}materialize();p.name=v;save(p)});
+$("#dirForm").addEventListener("submit",e=>{e.preventDefault();if(S.busy){if(S.ctl)S.ctl.abort();return}const v=$("#dirIn").value.trim();if(!v)return;$("#dirIn").value="";runDirector(v)});
+$("#dirIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#dirForm").requestSubmit()}});
+$("#fab").addEventListener("click",()=>{$("#aside").classList.add("open");setTimeout(()=>$("#dirIn").focus(),250)});
+$("#closeAside").addEventListener("click",()=>$("#aside").classList.remove("open"));
+async function rerev(){const p=S.cur;if(S.busy)return;S.busy=true;toast("المراجعة جارية…");try{const r=await Engine.review(briefOf(p),p.script);if(r){p.script.review=r.review;p.script.suggestions=r.suggestions;save(p)}}catch(e){toast(errMsg(e))}S.busy=false;if(S.cur===p)renderRoom()}
+async function prodAI(){const p=S.cur;if(S.busy)return;S.busy=true;toast("مسرود يقترح اللقطات والصوت…");try{const pr=await Engine.prod(briefOf(p),p.script);if(pr.length===p.script.scenes.length){p.script.prod=pr;save(p)}else toast("الاقتراحات لم تطابق عدد المشاهد؛ أعد المحاولة")}catch(e){toast(errMsg(e))}S.busy=false;if(S.cur===p)renderRoom()}
+
+/* ---------- البدء ---------- */
+Store.load();route();startTyper();updMode();
+if(window.claude&&typeof window.claude.use==="function"){
+  claude.use("sample").then(s=>{Engine.sample=s||null;S.liveReady=!!s;updMode();if(S.view==="studio"&&S.step===6)renderStudio();if(S.view==="room")renderRoomHead()}).catch(()=>{S.liveReady=false;updMode()});
+  Promise.all([claude.use("db"),claude.use("user")]).then(([db,u])=>{if(db&&u)Store.connect(db,u)}).catch(()=>{});
+  claude.use("downloads").then(d=>{S.dl=d||null}).catch(()=>{});
+}else{S.liveReady=false;updMode()}
+setTimeout(()=>{if(S.liveReady===null){S.liveReady=false;updMode()}},11000);
+
+}
+</script>
+</body>
+</html>
